@@ -1,8 +1,7 @@
 # Screenshots Directory
 
-Drop your application screenshots into this directory (`docs/screenshots/`).
+All 27 required major project screenshots have been captured from the genuine, running VEXORA full-stack application and verified:
 
-Use the filenames specified in `docs/SCREENSHOTS.md`:
 - `01_storefront_hero.png`
 - `02_product_grid_filtering.png`
 - `03_search_results.png`

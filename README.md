@@ -222,5 +222,5 @@ This project adheres to professional version control practices using a structure
 - [x] Formal Project Documentation (`docs/PROJECT_DOCUMENTATION.md`).
 - [x] Technology Stack Justification Report (`docs/IMPLEMENTATION_AND_TECH_STACK.md`).
 - [x] Structured Screenshots Guide with 27 designated placeholders (`docs/SCREENSHOTS.md`).
-- [ ] Screenshots captured and saved into `docs/screenshots/` (Drop images when ready).
+- [x] Screenshots captured and saved into `docs/screenshots/` (All 27 screenshots verified).
 - [x] Student and academic information (Chethan S, 1MJ24CD012, MVJCE CSE-DS) confirmed.

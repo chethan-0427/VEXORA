@@ -1,4 +1,4 @@
-import os
+﻿import os
 from dotenv import load_dotenv
 from datetime import timedelta
 
@@ -28,8 +28,11 @@ class Config:
     raw_db_url = os.getenv("DATABASE_URL", "sqlite:///vexora.db")
 
     if raw_db_url.startswith("postgres://"):
+        raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+
+    if raw_db_url.startswith("postgresql://"):
         raw_db_url = raw_db_url.replace(
-            "postgres://", "postgresql://", 1
+            "postgresql://", "postgresql+psycopg2://", 1
         )
 
     SQLALCHEMY_DATABASE_URI = raw_db_url
@@ -41,7 +44,6 @@ class Config:
     CASHFREE_CLIENT_SECRET = os.getenv("CASHFREE_CLIENT_SECRET")
 
     CASHFREE_ENV = get_cashfree_env()
-
     CASHFREE_API_VERSION = "2025-01-01"
 
     CASHFREE_BASE_URL = (

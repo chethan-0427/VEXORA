@@ -2,10 +2,11 @@
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
 **Project Type:** Individual / Solo Major Project  
-**Developer Name:** Chethan S `[TODO: Full Name]`  
-**University Seat Number (USN):** `[TODO: USN]`  
-**College & Department:** `[TODO: College and Department Name]`  
-**Project Guide / Faculty Name:** `[TODO: Project Guide / Faculty Name]`  
+**Developer Name:** Chethan S  
+**University Seat Number (USN):** 1MJ24CD012  
+**College:** MVJ College of Engineering  
+**Department:** Computer Science and Engineering – Data Science  
+**Project Guide / Faculty:** Not Applicable (No project guide assigned)  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Instructions for Candidate:**  
 Take screenshots of your running application and save them in the `docs/screenshots/` folder using the exact filenames recommended below. Once placed, the markdown images below will automatically render in this document and your project reports.

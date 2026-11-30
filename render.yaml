@@ -1,4 +1,5 @@
 services:
+  # Flask Backend API
   - type: web
     name: vexora-api
     runtime: python
@@ -9,27 +10,37 @@ services:
     envVars:
       - key: FLASK_ENV
         value: production
+
       - key: DATABASE_URL
         fromDatabase:
           name: vexora-db
           property: connectionString
+
       - key: SECRET_KEY
         generateValue: true
+
       - key: JWT_SECRET_KEY
         generateValue: true
+
       - key: FRONTEND_URL
         value: https://vexora-frontend.onrender.com
+
       - key: CASHFREE_ENV
         value: sandbox
+
       - key: CASHFREE_CLIENT_ID
         sync: false
+
       - key: CASHFREE_CLIENT_SECRET
         sync: false
+
       - key: ADMIN_EMAIL
         sync: false
+
       - key: ADMIN_PASSWORD
         sync: false
 
+  # React Frontend
   - type: web
     name: vexora-frontend
     runtime: static
@@ -42,7 +53,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-  value: https://vexora-api-xy1g.onrender.com
+        value: https://vexora-api-xy1g.onrender.com
 
 databases:
   - name: vexora-db

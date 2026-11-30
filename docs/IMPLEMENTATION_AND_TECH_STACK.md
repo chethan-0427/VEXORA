@@ -1,6 +1,10 @@
 # Implementation & Tech Stack Analysis
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
+**Project Type:** Solo Major Project (Individual Work)  
+**Developer:** Chethan S `[TODO: Add Full Name & USN]`  
+**Institution:** `[TODO: Enter College / Department Name]`  
+**Project Guide / Faculty:** `[TODO: Enter Project Guide / Faculty Name]`  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Document:** Implementation & Technology Stack Justification  
 
@@ -31,7 +35,7 @@ The VEXORA architecture leverages modern, industry-standard technologies selecte
 
 ### 2.1 Backend: Python & Flask 3
 - **Why Flask?** Unlike opinionated frameworks like Django, Flask provides micro-framework flexibility. For an API-driven architecture, Flask allows precise control over endpoints, HTTP headers, serialization, and middleware without unnecessary boilerplate.
-- **Blueprint Modularity:** VEXORA utilizes Flask Blueprints to cleanly separate business concerns (`auth_bp`, `category_bp`, `product_bp`, `cart_bp`, `order_bp`, `payment_bp`, `admin_bp`, `review_bp`, `wishlist_bp`). Each domain owns its logic, ensuring maintainability and clean team collaboration.
+- **Blueprint Modularity:** VEXORA utilizes Flask Blueprints to cleanly separate business concerns (`auth_bp`, `category_bp`, `product_bp`, `cart_bp`, `order_bp`, `payment_bp`, `admin_bp`, `review_bp`, `wishlist_bp`). Each domain owns its logic, ensuring high maintainability, clean modular isolation, and systematic individual development.
 - **Werkzeug Security:** Built-in PBKDF2/SHA-256 cryptographic password hashing eliminates the vulnerability of storing plaintext or weakly hashed user credentials.
 
 ### 2.2 Relational Data Modeling: SQLAlchemy & SQLite

@@ -1,6 +1,10 @@
 # VEXORA — Project Documentation Report
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
+**Project Type:** Solo Major Project (Individual Work)  
+**Developer:** Chethan S `[TODO: Add Full Name & USN]`  
+**Institution:** `[TODO: Enter College / Department Name]`  
+**Project Guide / Faculty:** `[TODO: Enter Project Guide / Faculty Name]`  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Academic Year / Cycle:** 2025–2026  
 **Document Version:** 1.0.0 (Final Submission)
@@ -19,8 +23,8 @@ Traditional retail portals often face the following hurdles:
 3. **Complex Administrative Overheads:** Admins struggle without unified dashboards providing live low-stock alerts, customer profiles, order status progression, and product management.
 4. **Poor Separation of Concerns:** Rigid monoliths that do not decouple frontend client interactions from backend business logic and relational database schemas.
 
-### 1.3 Proposed Solution: VEXORA
-**VEXORA** is a full-stack, modular e-commerce and real-time inventory management platform engineered to resolve these challenges. Built on a decoupled client-server architecture:
+### 1.3 Proposed Solution: VEXORA (Individual Major Project)
+**VEXORA** is a full-stack, modular e-commerce and real-time inventory management platform engineered to resolve these challenges. The entire platform was designed, implemented, integrated, and evaluated end-to-end as an individual major project. Built on a decoupled client-server architecture:
 - **Frontend Client:** High-performance, single-page application built with React 19 and Vite, incorporating modular UI states for product discovery, multi-image product inspection, responsive shopping cart, wishlist persistence, and customer reviews.
 - **Backend Service:** RESTful API built on Flask 3 with SQLAlchemy ORM, securing endpoints via JSON Web Tokens (JWT) and enforcing role-based access control (Admin vs. Customer).
 - **Payment Gateway Integration:** Direct integration with **Cashfree Payment Gateway** (Sandbox & Production ready), enabling dynamic session generation, client-side checkout handling, and server-side signature/status verification.

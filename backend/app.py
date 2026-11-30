@@ -31,21 +31,31 @@ def create_app():
     db.init_app(app)
     jwt.init_app(app)
 
+    # Allow local development and deployed frontend URLs
     allowed_origins = [
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174"
     ]
 
-    frontend_url = os.environ.get("FRONTEND_URL")
+    frontend_urls = os.environ.get("FRONTEND_URL", "")
+    if frontend_urls:
+        for u in frontend_urls.split(","):
+            cleaned = u.strip().rstrip("/")
+            if cleaned and cleaned not in allowed_origins:
+                allowed_origins.append(cleaned)
 
-    if frontend_url:
-        allowed_origins.append(frontend_url.rstrip("/"))
+    # In production with separate domain or preview branches, allow wildcard or listed origins
+    cors_origins = "*" if ("*" in allowed_origins or os.environ.get("CORS_ALLOW_ALL") == "true") else allowed_origins
 
     cors.init_app(
         app,
         resources={
             r"/api/*": {
-                "origins": allowed_origins
+                "origins": cors_origins,
+                "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+                "allow_headers": ["Content-Type", "Authorization"]
             }
         }
     )
@@ -80,16 +90,18 @@ def create_app():
 
 app = create_app()
 
+with app.app_context():
+    try:
+        from seed import seed_database
+        seed_database()
+    except Exception as e:
+        app.logger.warning(f"Database initialization note: {e}")
+
 
 if __name__ == "__main__":
-
-    with app.app_context():
-        db.create_all()
-        app.logger.info("VEXORA database created successfully!")
-
     app.run(
-    host="0.0.0.0",
-    port=int(os.environ.get("PORT", 5000)),
-    debug=False,
-    use_reloader=False
-)
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False,
+        use_reloader=False
+    )

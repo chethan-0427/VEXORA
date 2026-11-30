@@ -1,33 +1,30 @@
+import os
+
 from extensions import db
 from models import User, Category, Product
 
+
 def seed_database():
-    """Seed initial categories, admin, customer, and catalog products if database is empty."""
+    """Initialize the VEXORA database with categories and sample products."""
+
     db.create_all()
 
-    # Seed Admin User if not exists
-    if not User.query.filter_by(email="test@vexora.com").first():
-        admin = User(
-            full_name="Admin User",
-            email="test@vexora.com",
-            phone="9999999999",
-            role="admin",
-            is_verified=True
-        )
-        admin.set_password("admin123")
-        db.session.add(admin)
+    # OPTIONAL: Create admin only when environment credentials are configured.
+    admin_email = os.getenv("ADMIN_EMAIL")
+    admin_password = os.getenv("ADMIN_PASSWORD")
 
-    # Seed Customer User if not exists
-    if not User.query.filter_by(email="ffchethan27@gmail.com").first():
-        customer = User(
-            full_name="Chethan S",
-            email="ffchethan27@gmail.com",
-            phone="9876543210",
-            role="customer",
-            is_verified=True
-        )
-        customer.set_password("Chethan*2006")
-        db.session.add(customer)
+    if admin_email and admin_password:
+        admin = User.query.filter_by(email=admin_email).first()
+
+        if not admin:
+            admin = User()
+            admin.full_name = "Admin User"
+            admin.email = admin_email
+            admin.role = "admin"
+            admin.is_verified = True
+            admin.set_password(admin_password)
+
+            db.session.add(admin)
 
     # Seed Categories
     categories = [
@@ -39,16 +36,23 @@ def seed_database():
     ]
 
     cat_map = {}
+
     for name, desc in categories:
-        cat = Category.query.filter_by(name=name).first()
-        if not cat:
-            cat = Category(name=name, description=desc)
-            db.session.add(cat)
+        category = Category.query.filter_by(name=name).first()
+
+        if not category:
+            category = Category()
+            category.name = name
+            category.description = desc
+
+            db.session.add(category)
             db.session.flush()
-        cat_map[name] = cat.id
+
+        cat_map[name] = category.id
 
     # Seed Products if empty
     if Product.query.count() == 0:
+
         products = [
             {
                 "name": "OnePlus 12 (16GB RAM, 512GB Storage)",
@@ -87,14 +91,27 @@ def seed_database():
                 "category_id": cat_map["Laptops"]
             }
         ]
+
         for p_data in products:
-            p = Product(**p_data)
-            db.session.add(p)
+            product = Product()
+
+            product.name = p_data["name"]
+            product.description = p_data["description"]
+            product.price = p_data["price"]
+            product.image_url = p_data["image_url"]
+            product.stock_quantity = p_data["stock_quantity"]
+            product.sku = p_data["sku"]
+            product.category_id = p_data["category_id"]
+
+            db.session.add(product)
 
     db.session.commit()
+
     print("[SUCCESS] VEXORA Database initialized and seeded successfully!")
+
 
 if __name__ == "__main__":
     from app import app
+
     with app.app_context():
         seed_database()

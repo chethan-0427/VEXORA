@@ -5,6 +5,13 @@ from datetime import timedelta
 load_dotenv()
 
 
+def get_required_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise ValueError(f"{name} must be configured.")
+    return value
+
+
 def get_cashfree_env():
     environment = os.getenv("CASHFREE_ENV", "sandbox").lower()
 
@@ -15,22 +22,24 @@ def get_cashfree_env():
 
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "vexora_production_secret_key_2026")
+    SECRET_KEY = get_required_env("SECRET_KEY")
+    JWT_SECRET_KEY = get_required_env("JWT_SECRET_KEY")
 
     raw_db_url = os.getenv("DATABASE_URL", "sqlite:///vexora.db")
+
     if raw_db_url.startswith("postgres://"):
-        raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+        raw_db_url = raw_db_url.replace(
+            "postgres://", "postgresql://", 1
+        )
 
     SQLALCHEMY_DATABASE_URI = raw_db_url
-
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "vexora_jwt_production_secret_2026")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=2)
 
-    # CASHFREE PAYMENT GATEWAY
     CASHFREE_CLIENT_ID = os.getenv("CASHFREE_CLIENT_ID")
     CASHFREE_CLIENT_SECRET = os.getenv("CASHFREE_CLIENT_SECRET")
+
     CASHFREE_ENV = get_cashfree_env()
 
     CASHFREE_API_VERSION = "2025-01-01"
@@ -40,8 +49,3 @@ class Config:
         if CASHFREE_ENV == "sandbox"
         else "https://api.cashfree.com/pg"
     )
-
-    if not SECRET_KEY or not JWT_SECRET_KEY:
-        raise ValueError(
-            "SECRET_KEY and JWT_SECRET_KEY must be configured in the .env file."
-        )

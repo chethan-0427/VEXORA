@@ -1,0 +1,52 @@
+services:
+  # 1. Flask Web Service (Backend API)
+  - type: web
+    name: vexora-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vexora-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ALLOW_ALL
+        value: "true"
+      - key: CASHFREE_ENV
+        value: sandbox
+      - key: CASHFREE_CLIENT_ID
+        sync: false
+      - key: CASHFREE_CLIENT_SECRET
+        sync: false
+
+  # 2. React Vite Static Site (Frontend Storefront & Admin)
+  - type: web
+    name: vexora-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: vexora-api
+          property: host
+
+databases:
+  # 3. Free Managed PostgreSQL Database
+  - name: vexora-db
+    databaseName: vexora
+    user: vexora_user
+    plan: free

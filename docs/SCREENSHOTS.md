@@ -124,7 +124,7 @@
 
 ---
 
-## 5. Cashfree Checkout & Payment Verification
+## 5. Cashfree Checkout & Payment Verification Flow
 
 ### 5.1 Checkout & Shipping Address Input
 *Description:* Checkout modal prompting the customer for shipping address and phone number before initiating the payment gateway session.
@@ -134,19 +134,51 @@
 
 ---
 
-### 5.2 Cashfree Payment Modal / Gateway Screen
-*Description:* Cashfree Payment Gateway popup displaying supported payment methods (UPI, Cards, Net Banking, Wallets).
+### 5.2 Cashfree Payment Redirect
+*Description:* Seamless redirect handshake from VEXORA checkout to the Cashfree Sandbox secure checkout gateway with session token.
 
-![Cashfree Payment Gateway](screenshots/13_cashfree_payment_modal.png)
-*(Verified: Captured from live application at `docs/screenshots/13_cashfree_payment_modal.png`)*
+![Cashfree Payment Redirect](screenshots/13a_cashfree_payment_redirect.png)
+*(Verified: Captured from live application at `docs/screenshots/13a_cashfree_payment_redirect.png`)*
 
 ---
 
-### 5.3 Order Confirmation & Payment Success
-*Description:* Order success screen displaying the confirmed Order Number, payment reference ID, and transaction completion banner.
+### 5.3 Cashfree Payment Methods
+*Description:* Genuine Cashfree Sandbox checkout page displaying available test payment methods: UPI, Net Banking, QR, and Test Wallet.
+
+![Cashfree Payment Methods](screenshots/13b_cashfree_payment_methods.png)
+*(Verified: Captured from live application at `docs/screenshots/13b_cashfree_payment_methods.png` / `docs/screenshots/13_cashfree_payment_modal.png`)*
+
+---
+
+### 5.4 Cashfree Payment Selection & Simulator
+*Description:* Cashfree Payment Gateway simulator page with selected payment method, phone number verification, and OTP challenge screen.
+
+![Cashfree Payment Selection](screenshots/13c_cashfree_payment_selection.png)
+*(Verified: Captured from live application at `docs/screenshots/13c_cashfree_payment_selection.png`)*
+
+---
+
+### 5.5 Cashfree Sandbox Successful Payment Simulation
+*Description:* Cashfree Sandbox simulation confirmation showing test OTP verification and SUCCESS simulation state triggered.
+
+![Cashfree Successful Payment](screenshots/13d_cashfree_payment_success.png)
+*(Verified: Captured from live application at `docs/screenshots/13d_cashfree_payment_success.png`)*
+
+---
+
+### 5.6 VEXORA Payment Success Confirmation
+*Description:* Browser returning to VEXORA after successful backend cryptographic verification (`/api/payments/{order_id}/verify`), rendering the confirmed Order Number and success confirmation.
 
 ![Order Payment Success](screenshots/14_order_success.png)
 *(Verified: Captured from live application at `docs/screenshots/14_order_success.png`)*
+
+---
+
+### 5.7 VEXORA Updated Order in Customer Orders
+*Description:* Customer "My Orders" interface showing the newly completed order with updated payment status (`paid`) and order status (`processing`).
+
+![VEXORA Updated Order](screenshots/14b_vexora_updated_order.png)
+*(Verified: Captured from live application at `docs/screenshots/14b_vexora_updated_order.png`)*
 
 ---
 

@@ -1,10 +1,11 @@
 # Implementation & Tech Stack Analysis
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
-**Project Type:** Solo Major Project (Individual Work)  
-**Developer:** Chethan S `[TODO: Add Full Name & USN]`  
-**Institution:** `[TODO: Enter College / Department Name]`  
-**Project Guide / Faculty:** `[TODO: Enter Project Guide / Faculty Name]`  
+**Project Type:** Individual / Solo Major Project  
+**Developer Name:** Chethan S `[TODO: Full Name]`  
+**University Seat Number (USN):** `[TODO: USN]`  
+**College & Department:** `[TODO: College and Department Name]`  
+**Project Guide / Faculty Name:** `[TODO: Project Guide / Faculty Name]`  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Document:** Implementation & Technology Stack Justification  
 

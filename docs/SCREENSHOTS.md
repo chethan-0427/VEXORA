@@ -1,6 +1,10 @@
 # VEXORA — Project Screenshots & Results Guide
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
+**Project Type:** Solo Major Project (Individual Work)  
+**Developer:** Chethan S `[TODO: Add Full Name & USN]`  
+**Institution:** `[TODO: Enter College / Department Name]`  
+**Project Guide / Faculty:** `[TODO: Enter Project Guide / Faculty Name]`  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Instructions for Candidate:**  
 Take screenshots of your running application and save them in the `docs/screenshots/` folder using the exact filenames recommended below. Once placed, the markdown images below will automatically render in this document and your project reports.

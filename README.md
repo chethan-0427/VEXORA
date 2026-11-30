@@ -34,10 +34,11 @@ All formal project documentation reports required for evaluation are located in 
 
 | Parameter | Details |
 | :--- | :--- |
-| **Developer Name** | Chethan S `[TODO: Full Name]` |
-| **University Seat Number (USN)** | `[TODO: USN]` |
-| **College & Department** | `[TODO: College and Department Name]` |
-| **Project Guide / Faculty Name** | `[TODO: Project Guide / Faculty Name]` |
+| **Developer Name** | Chethan S |
+| **University Seat Number (USN)** | 1MJ24CD012 |
+| **College** | MVJ College of Engineering |
+| **Department** | Computer Science and Engineering – Data Science |
+| **Project Guide / Faculty** | Not Applicable (No project guide assigned) |
 | **Project Role** | Sole Full-Stack Architect & Developer |
 
 ### Individual Module Implementation & Ownership
@@ -222,4 +223,4 @@ This project adheres to professional version control practices using a structure
 - [x] Technology Stack Justification Report (`docs/IMPLEMENTATION_AND_TECH_STACK.md`).
 - [x] Structured Screenshots Guide with 27 designated placeholders (`docs/SCREENSHOTS.md`).
 - [ ] Screenshots captured and saved into `docs/screenshots/` (Drop images when ready).
-- [ ] Personal information placeholders (Full Name, USN, College, Guide) confirmed in `README.md`.
+- [x] Student and academic information (Chethan S, 1MJ24CD012, MVJCE CSE-DS) confirmed.

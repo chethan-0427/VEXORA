@@ -57,6 +57,9 @@ function App() {
 
   // Authentication states
   const [showLogin, setShowLogin] = useState(false)
+  const [authMode, setAuthMode] = useState('login')
+  const [registerName, setRegisterName] = useState('')
+  const [registerPhone, setRegisterPhone] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
@@ -347,6 +350,45 @@ function App() {
       setLoginError('')
     } catch (err) {
       setLoginError(err.message || 'Something went wrong. Please try again.')
+    } finally {
+      setLoginLoading(false)
+    }
+  }
+
+  // USER REGISTRATION
+  const handleRegister = async (e) => {
+    e.preventDefault()
+    setLoginError('')
+    setLoginLoading(true)
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/auth/register`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            full_name: registerName,
+            email,
+            phone: registerPhone,
+            password,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Registration failed')
+      }
+
+      setNotification('Account registered successfully! Please log in.')
+      setAuthMode('login')
+      setPassword('')
+    } catch (err) {
+      setLoginError(err.message || 'Registration failed. Please try again.')
     } finally {
       setLoginLoading(false)
     }
@@ -925,18 +967,19 @@ function App() {
               ✓ {notification}
             </div>
           )}
-          {/* LOGIN POPUP */}
+          {/* LOGIN / REGISTER POPUP */}
           {showLogin && (
             <div
               className="login-overlay"
               onClick={() => {
                 setShowLogin(false)
                 setLoginError('')
+                setAuthMode('login')
               }}
             >
               <form
                 className="login-form"
-                onSubmit={handleLogin}
+                onSubmit={authMode === 'login' ? handleLogin : handleRegister}
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
@@ -945,13 +988,33 @@ function App() {
                   onClick={() => {
                     setShowLogin(false)
                     setLoginError('')
+                    setAuthMode('login')
                   }}
                 >
                   ✕
                 </button>
 
-                <h2>Welcome to VEXORA</h2>
-                <p>Login to your account</p>
+                <h2>{authMode === 'login' ? 'Welcome to VEXORA' : 'Create an Account'}</h2>
+                <p>{authMode === 'login' ? 'Login to your account' : 'Join VEXORA for smart shopping'}</p>
+
+                {authMode === 'register' && (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      value={registerName}
+                      onChange={(e) => setRegisterName(e.target.value)}
+                      required
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Phone Number (e.g. 9876543210)"
+                      value={registerPhone}
+                      onChange={(e) => setRegisterPhone(e.target.value)}
+                      required
+                    />
+                  </>
+                )}
 
                 <input
                   type="text"
@@ -974,8 +1037,36 @@ function App() {
                 )}
 
                 <button type="submit" disabled={loginLoading}>
-                  {loginLoading ? 'LOGGING IN...' : 'LOGIN'}
+                  {loginLoading
+                    ? (authMode === 'login' ? 'LOGGING IN...' : 'REGISTERING...')
+                    : (authMode === 'login' ? 'LOGIN' : 'REGISTER')}
                 </button>
+
+                <div style={{ textAlign: 'center', marginTop: '10px', fontSize: '13px' }}>
+                  {authMode === 'login' ? (
+                    <span>
+                      Don't have an account?{' '}
+                      <button
+                        type="button"
+                        style={{ background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontWeight: 600, padding: 0 }}
+                        onClick={() => { setAuthMode('register'); setLoginError(''); }}
+                      >
+                        Create an account
+                      </button>
+                    </span>
+                  ) : (
+                    <span>
+                      Already have an account?{' '}
+                      <button
+                        type="button"
+                        style={{ background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontWeight: 600, padding: 0 }}
+                        onClick={() => { setAuthMode('login'); setLoginError(''); }}
+                      >
+                        Login here
+                      </button>
+                    </span>
+                  )}
+                </div>
               </form>
             </div>
           )}

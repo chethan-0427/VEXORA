@@ -1,10 +1,11 @@
 # VEXORA — Project Documentation Report
 
 **Project Title:** VEXORA: Smart E-Commerce & Inventory Management System  
-**Project Type:** Solo Major Project (Individual Work)  
-**Developer:** Chethan S `[TODO: Add Full Name & USN]`  
-**Institution:** `[TODO: Enter College / Department Name]`  
-**Project Guide / Faculty:** `[TODO: Enter Project Guide / Faculty Name]`  
+**Project Type:** Individual / Solo Major Project  
+**Developer Name:** Chethan S `[TODO: Full Name]`  
+**University Seat Number (USN):** `[TODO: USN]`  
+**College & Department:** `[TODO: College and Department Name]`  
+**Project Guide / Faculty Name:** `[TODO: Project Guide / Faculty Name]`  
 **Submission Guideline:** Elytespark Major Project Guidelines  
 **Academic Year / Cycle:** 2025–2026  
 **Document Version:** 1.0.0 (Final Submission)
@@ -23,8 +24,10 @@ Traditional retail portals often face the following hurdles:
 3. **Complex Administrative Overheads:** Admins struggle without unified dashboards providing live low-stock alerts, customer profiles, order status progression, and product management.
 4. **Poor Separation of Concerns:** Rigid monoliths that do not decouple frontend client interactions from backend business logic and relational database schemas.
 
-### 1.3 Proposed Solution: VEXORA (Individual Major Project)
-**VEXORA** is a full-stack, modular e-commerce and real-time inventory management platform engineered to resolve these challenges. The entire platform was designed, implemented, integrated, and evaluated end-to-end as an individual major project. Built on a decoupled client-server architecture:
+### 1.3 Proposed Solution: VEXORA
+**VEXORA** is a full-stack, modular e-commerce and real-time inventory management platform engineered to resolve these challenges. The entire platform was planned, designed, implemented, integrated, and evaluated end-to-end as an **Individual / Solo Major Project**.
+
+Key technical pillars of the system:
 - **Frontend Client:** High-performance, single-page application built with React 19 and Vite, incorporating modular UI states for product discovery, multi-image product inspection, responsive shopping cart, wishlist persistence, and customer reviews.
 - **Backend Service:** RESTful API built on Flask 3 with SQLAlchemy ORM, securing endpoints via JSON Web Tokens (JWT) and enforcing role-based access control (Admin vs. Customer).
 - **Payment Gateway Integration:** Direct integration with **Cashfree Payment Gateway** (Sandbox & Production ready), enabling dynamic session generation, client-side checkout handling, and server-side signature/status verification.
@@ -32,9 +35,45 @@ Traditional retail portals often face the following hurdles:
 
 ---
 
-## 2. System Architecture & High-Level Design
+## 2. Individual Project Development Methodology
 
-### 2.1 Decoupled Client-Server Architecture
+As a solo major project, all engineering phases—from initial conceptualization to final deployment readiness—were carried out independently:
+
+### 2.1 Independent Planning & Requirement Analysis
+- Conducted comprehensive analysis of e-commerce workflows, identifying edge cases in inventory race conditions, partial checkout failures, and customer review moderation.
+- Formulated system functional specifications covering public shoppers, registered customers, and administrative personnel.
+- Modeled the complete data dictionary and relational boundaries across 11 core entities prior to implementation.
+
+### 2.2 Individual System Design & Architecture
+- Architected the 3-tier decoupled client-server paradigm with RESTful communication over HTTP/JSON.
+- Structured the Flask application utilizing Blueprint modularity (`auth_bp`, `category_bp`, `product_bp`, `cart_bp`, `order_bp`, `payment_bp`, `admin_bp`, `review_bp`, `wishlist_bp`), isolating each business domain into dedicated controllers.
+- Formulated security strategies including PBKDF2 cryptographic password hashing, stateless JWT issuance with 2-hour validity, role authorization decorators (`@admin_required`), and CORS origin whitelisting.
+
+### 2.3 Independent Frontend & Backend Implementation
+- **Backend API:** Authored 35+ RESTful endpoints in Python/Flask handling registration, profile updates, catalog querying, dynamic cart manipulation, order lifecycle, payment sessions, and admin dashboard analytics.
+- **Frontend SPA:** Developed the complete client application in React 19 and Vite without relying on heavy third-party UI component libraries, creating a custom, high-speed Vanilla CSS design system (`App.css`, `AdminDashboard.css`) with responsive grids, interactive modals, drawers, and carousels.
+
+### 2.4 Database Design & Relational Integration
+- Built relational models using SQLAlchemy ORM with foreign key integrity, cascade delete behaviors (`cascade="all, delete-orphan"` on cart items, order items, and product images), unique constraints (preventing duplicate wishlists and emails), and automatic UTC timestamps.
+- Configured SQLite for lightweight, reproducible academic demonstration while maintaining strict PostgreSQL dialect compliance.
+
+### 2.5 Payment Gateway Implementation & Lifecycle
+- Implemented Cashfree Payment Gateway integration (API version `2025-01-01`), securing merchant credentials via environment variables.
+- Programmed the full payment cycle: backend order initiation $\rightarrow$ session ID generation $\rightarrow$ frontend checkout mount via `@cashfreepayments/cashfree-js` $\rightarrow$ server-side status verification $\rightarrow$ atomic inventory deduction.
+
+### 2.6 Testing & Debugging Performed Individually
+- Designed and executed manual test suites across authentication edge cases, stock limit boundaries, order cancellations, and simulated Cashfree sandbox payments.
+- Debugged and verified clean compilation across all Python files and production frontend builds (`vite build`).
+
+### 2.7 Project Outcomes & Achievements
+- Delivered an integrated, production-grade e-commerce application capable of managing products, stock, customer orders, and financial transactions.
+- Established clean, modular source code governance adhering to standard Git branching and academic submission standards.
+
+---
+
+## 3. System Architecture & High-Level Design
+
+### 3.1 Decoupled Client-Server Architecture
 The system follows a 3-tier architectural design consisting of:
 1. **Presentation Layer (Frontend):** React 19 SPA running on Vite dev/production server, communicating over asynchronous HTTP/JSON fetch calls.
 2. **Application & Business Logic Layer (Backend API):** Flask Application utilizing Blueprint architecture to isolate modular domains (`auth`, `product`, `category`, `cart`, `order`, `payment`, `review`, `wishlist`, `admin`).
@@ -71,7 +110,7 @@ The system follows a 3-tier architectural design consisting of:
 
 ---
 
-## 3. Database Schema & Data Models
+## 4. Database Schema & Data Models
 
 The database schema is designed with full relational integrity, foreign key constraints, cascade delete behaviors, and timestamps across 11 core entities:
 
@@ -101,7 +140,7 @@ The database schema is designed with full relational integrity, foreign key cons
 +---------+ +--------+
 ```
 
-### 3.1 Data Model Specifications
+### 4.1 Data Model Specifications
 
 1. **User (`users`)**:
    - `id` (Integer, Primary Key)
@@ -194,41 +233,41 @@ The database schema is designed with full relational integrity, foreign key cons
 
 ---
 
-## 4. System Modules & Functional Breakdown
+## 5. System Modules & Functional Breakdown
 
-### 4.1 Authentication & Profile Module (`routes/auth.py`)
+### 5.1 Authentication & Profile Module (`routes/auth.py`)
 - **User Registration:** Creates customers with bcrypt/PBKDF2 hashed passwords, validating uniqueness of email and phone.
 - **User Login:** Authenticates credentials and issues signed JWT access tokens with a 2-hour expiration.
 - **Password Reset Flow:** Requests reset tokens via email using SMTP (Google Workspace/Gmail integration), verifying token authenticity before committing new password hashes.
 - **User Profile Management:** Allows viewing and updating user name, contact number, and delivery address.
 
-### 4.2 Product & Catalog Module (`routes/product.py`, `routes/category.py`)
+### 5.2 Product & Catalog Module (`routes/product.py`, `routes/category.py`)
 - **Category Organization:** Hierarchical categorizations (e.g., Mobiles, Laptops, Electronics, Fashion, Home & Kitchen).
 - **Product Retrieval & Search:** Dynamic keyword searching, category-based filtering, and stock availability checks.
 - **Multi-Image Support:** Gallery views with secondary images stored in `ProductImage`.
 - **Product Administration:** Secure endpoints for creating, editing SKU/price/stock, and soft/hard deletion.
 
-### 4.3 Shopping Cart & Wishlist Module (`routes/cart.py`, `routes/wishlist.py`)
+### 5.3 Shopping Cart & Wishlist Module (`routes/cart.py`, `routes/wishlist.py`)
 - **Cart Operations:** Persistent cart attached to authenticated user identity; supports adding items, incrementing/decrementing quantities, removing items, and clearing the cart.
 - **Stock Guard:** Real-time stock validation prevents adding quantities higher than current inventory availability.
 - **Wishlist:** Quick toggle for favorite items, ensuring unique pair constraint per user/product.
 
-### 4.4 Order Processing & Checkout Module (`routes/order.py`)
+### 5.4 Order Processing & Checkout Module (`routes/order.py`)
 - **Order Placement:** Converts either current cart contents or a "Buy Now" direct checkout item into an `Order` and associated `OrderItem` records.
 - **Order Tracking:** Generates unique order numbers (e.g., `ORD-20261130-XXXX`).
 - **Order Cancellation:** Customers can cancel orders in `pending` status, returning items to available stock if already reserved.
 
-### 4.5 Cashfree Payment Gateway Module (`routes/payment.py`)
+### 5.5 Cashfree Payment Gateway Module (`routes/payment.py`)
 - **Payment Session Creation:** Invokes Cashfree Payments API (`v2025-01-01`) using client ID and client secret, generating a `payment_session_id`.
 - **SDK Checkout:** Passes session token to `@cashfreepayments/cashfree-js` on the React frontend to mount the Cashfree checkout modal.
 - **Payment Verification:** Queries Cashfree API order status (`PAID` / `FAILED` / `USER_DROPPED`). Upon successful payment confirmation, transitions order status to `paid`, decrements inventory, and records transaction reference.
 
-### 4.6 Product Reviews & Ratings Module (`routes/review.py`)
+### 5.6 Product Reviews & Ratings Module (`routes/review.py`)
 - **Review Submission:** Allows verified customers to submit 1–5 star ratings accompanied by textual feedback.
 - **Aggregation:** Automatically calculates real-time average product ratings and total review counts displayed on catalog cards.
 - **Moderation & Editing:** Review authors can update or remove their feedback.
 
-### 4.7 Admin Inventory & Business Analytics Module (`routes/admin.py`, `AdminDashboard.jsx`)
+### 5.7 Admin Inventory & Business Analytics Module (`routes/admin.py`, `AdminDashboard.jsx`)
 - **Executive Dashboard:** Live metrics displaying total revenue, completed orders count, registered customers, total catalog products, and pending orders.
 - **Low Stock Alerts:** Automatically highlights items with stock below threshold levels (e.g., $\le 5$ units).
 - **Inventory Management:** Instant stock quantity updates, inline product editing, and category management.
@@ -236,7 +275,7 @@ The database schema is designed with full relational integrity, foreign key cons
 
 ---
 
-## 5. Comprehensive REST API Reference
+## 6. Comprehensive REST API Reference
 
 | Endpoint | Method | Access | Description |
 | :--- | :---: | :---: | :--- |
@@ -300,16 +339,16 @@ The database schema is designed with full relational integrity, foreign key cons
 
 ---
 
-## 6. Testing, Quality Assurance & Security
+## 7. Testing, Quality Assurance & Security
 
-### 6.1 Security Best Practices Implemented
+### 7.1 Security Best Practices Implemented
 - **Password Protection:** Passwords are never stored in plaintext; salted hashes are generated via `werkzeug.security.generate_password_hash`.
 - **JWT Protection:** State-less JWT tokens authenticated on every restricted endpoint using `@jwt_required()`.
 - **Role Verification:** Critical endpoints enforce `@admin_required` decorators checking `User.role == 'admin'`.
 - **Environment Confidentiality:** All database URIs, JWT keys, SMTP credentials, and Cashfree API secrets are isolated in `.env` and kept out of version control.
 - **CORS Configuration:** Flask-CORS restricts access strictly to allowed frontend origins (`localhost:5173`, `127.0.0.1:5173`, and production `FRONTEND_URL`).
 
-### 6.2 Manual Test Scenarios Performed
+### 7.2 Manual Test Scenarios Performed Individually
 1. **User Authentication Flow:**
    - Registration with valid data $\rightarrow$ 201 Created.
    - Registration with duplicate email $\rightarrow$ 409 Conflict.
@@ -329,10 +368,10 @@ The database schema is designed with full relational integrity, foreign key cons
 
 ---
 
-## 7. Future Enhancements & Scope
+## 8. Future Enhancements & Scope
 
-1. **Automated Unit & Integration Test Suites:** Integrating `pytest` and `Jest`/`Vitest` for CI/CD test automation.
-2. **PostgreSQL / MySQL Migration:** Production deployment to hosted managed databases (e.g. Supabase, AWS RDS).
-3. **Automated Invoicing & PDF Generation:** Attaching downloadable PDF receipts for customers upon order delivery.
-4. **Cloud Storage for Product Images:** Direct asset uploads to Amazon S3 or Cloudinary rather than URL strings.
-5. **Real-time Order WebSockets:** Socket.io integration for instant notification of order status updates.
+1. **Automated Unit & Integration Test Suites:** Integrating `pytest` and `Vitest` for CI/CD test automation.
+2. **PostgreSQL / Cloud Database Migration:** Deploying database instances to hosted cloud solutions (e.g., Supabase or AWS RDS).
+3. **Automated Invoicing & PDF Receipts:** Dynamic PDF generation and email delivery upon order status transition to `delivered`.
+4. **Direct Cloud Media Storage:** Replacing URL string references with Amazon S3 or Cloudinary direct file uploads.
+5. **Real-time Order WebSockets:** Live push updates for order status transitions using Socket.IO.

@@ -1,14 +1,18 @@
 # VEXORA: Smart E-Commerce & Inventory Management System
 
+**Project Type:** Individual / Solo Major Project  
+**Submission Guideline:** Elytespark Major Project Guidelines  
+**Academic Batch / Cycle:** 2025 – 2026  
+
 [![Project Status](https://img.shields.io/badge/Status-Completed%20%2F%20Submission%20Ready-success.svg)](#)
-[![Project Type](https://img.shields.io/badge/Project%20Type-Solo%20Major%20Project-brightgreen.svg)](#)
+[![Project Type](https://img.shields.io/badge/Project%20Type-Individual%20%2F%20Solo%20Major%20Project-brightgreen.svg)](#)
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://python.org)
 [![Backend Framework](https://img.shields.io/badge/Backend-Flask%203.1-orange.svg)](https://flask.palletsprojects.com/)
 [![Frontend Framework](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite-61dafb.svg)](https://react.dev)
 [![Payment Gateway](https://img.shields.io/badge/Payments-Cashfree%20PG-purple.svg)](https://www.cashfree.com/)
 [![Database](https://img.shields.io/badge/Database-SQLite%20%2F%20SQLAlchemy-lightgrey.svg)](https://www.sqlite.org/)
 
-**VEXORA** is a full-stack, enterprise-grade e-commerce platform and inventory management system designed and developed individually as a **Solo Major Project** following the **Elytespark Major Project Guidelines**.
+**VEXORA** is a full-stack, enterprise-grade e-commerce platform and inventory management system designed and developed entirely as an **Individual / Solo Major Project**.
 
 The platform bridges modern consumer shopping experiences with backend inventory controls, role-based administrative dashboards, dynamic product reviews, wishlists, and payments powered by the **Cashfree Payment Gateway**.
 
@@ -18,35 +22,37 @@ The platform bridges modern consumer shopping experiences with backend inventory
 
 All formal project documentation reports required for evaluation are located in the [`docs/`](docs/) directory:
 
-- 📘 **[Full Project Documentation Report (docs/PROJECT_DOCUMENTATION.md)](docs/PROJECT_DOCUMENTATION.md)**: Problem statement, high-level architecture, complete entity relationship schema, module breakdowns, REST API reference tables, and security details.
+- 📘 **[Full Project Documentation Report (docs/PROJECT_DOCUMENTATION.md)](docs/PROJECT_DOCUMENTATION.md)**: Problem statement, solo development methodology, high-level architecture, complete entity relationship schema, module breakdowns, REST API reference tables, and security details.
 - ⚙️ **[Implementation & Technology Stack Guide (docs/IMPLEMENTATION_AND_TECH_STACK.md)](docs/IMPLEMENTATION_AND_TECH_STACK.md)**: In-depth technical justifications for Flask, React 19, SQLite/PostgreSQL, JWT, Cashfree PG, and the end-to-end payment workflow.
 - 📸 **[Screenshots & Results Guide (docs/SCREENSHOTS.md)](docs/SCREENSHOTS.md)**: Structured catalog and image placeholders for all 27 key screens, user workflows, admin views, terminal logs, and API verifications.
 
 ---
 
-## 👤 Solo Developer & Module Ownership
+## 👤 Developer Information
 
-> **Academic Submission Note:** This major project is an individual / solo work completed end-to-end by the student below. All architectural design, full-stack implementation, database schema modeling, payment gateway integration, QA testing, and documentation were performed individually.
+> **Academic Submission Statement:** This major project is an individual / solo work completed end-to-end by the sole developer below. I independently planned, designed, developed, implemented, tested, and documented the complete VEXORA system.
 
 | Parameter | Details |
 | :--- | :--- |
-| **Student / Solo Developer** | Chethan S `[TODO: Add Full Name & USN]` |
-| **Project Role** | Full-Stack Architect & Sole Developer |
-| **Institution / College** | `[TODO: Enter College / Department Name]` |
-| **Academic Batch / Cycle** | 2025 – 2026 |
-| **Project Guide / Mentor** | `[TODO: Enter Project Guide / Faculty Name]` |
+| **Developer Name** | Chethan S `[TODO: Full Name]` |
+| **University Seat Number (USN)** | `[TODO: USN]` |
+| **College & Department** | `[TODO: College and Department Name]` |
+| **Project Guide / Faculty Name** | `[TODO: Project Guide / Faculty Name]` |
+| **Project Role** | Sole Full-Stack Architect & Developer |
 
-### Comprehensive Module Breakdown & Ownership
+### Individual Module Implementation & Ownership
 
-| Project Domain | Individual Deliverables & Modules Implemented |
-| :--- | :--- |
-| **System Architecture & Data Layer** | Designed end-to-end decoupled 3-tier architecture, implemented 11 relational SQLAlchemy models with foreign keys and cascade delete rules, configured SQLite/PostgreSQL support. |
-| **Backend RESTful API** | Developed 9 modular Flask Blueprints (`auth`, `product`, `category`, `cart`, `order`, `payment`, `review`, `wishlist`, `admin`) with 35+ REST endpoints. |
-| **Authentication & Security** | Implemented stateless JWT issuance and verification (`Flask-JWT-Extended`), PBKDF2/SHA-256 cryptographic password hashing, role-based access decorators (`@admin_required`), and CORS origin whitelisting. |
-| **Payment Gateway Integration** | Integrated Cashfree Payment Gateway (v2025-01-01) with session creation, client-side checkout rendering via `@cashfreepayments/cashfree-js`, order status verification, and automated inventory deduction upon payment. |
-| **Frontend Storefront & UX** | Built complete React 19 SPA with Vite, custom Vanilla CSS design system, product catalog filtering, real-time search, image gallery carousel, persistent shopping cart drawer, wishlist, and reviews. |
-| **Admin Operations Portal** | Implemented role-gated `AdminDashboard.jsx` featuring real-time KPI metrics, automated low-stock threshold alerts, live inventory/stock editor, customer directory, and order status workflow progression. |
-| **Testing, QA & Documentation** | Conducted manual API verification, validation testing, security auditing, and authored Elytespark-compliant documentation suite. |
+All architecture, business logic, user interfaces, database entities, and external integrations in VEXORA were implemented by the individual developer:
+
+- **React Frontend and UI:** Architected a modular single-page application (SPA) using React 19 and Vite with a custom, zero-dependency Vanilla CSS design system, responsive product grids, category shortcuts, detail modals, and hero banners.
+- **Flask Backend and REST APIs:** Built a scalable Python backend structured into 9 modular Flask Blueprints (`auth`, `product`, `category`, `cart`, `order`, `payment`, `review`, `wishlist`, `admin`) exposing 35+ RESTful endpoints.
+- **Database Models and Integration:** Designed and implemented 11 relational SQLAlchemy data models with foreign key constraints, cascade delete behaviors, and timestamps using SQLite for rapid evaluation and a clear path to PostgreSQL.
+- **Authentication and Authorization:** Developed stateless JSON Web Token (JWT) issuance, PBKDF2/SHA-256 cryptographic password hashing with Werkzeug, role-based access decorators (`@admin_required`), and CORS origin controls.
+- **Product Catalogue, Cart and Wishlist:** Implemented dynamic keyword search, category filtering, real-time stock availability verification, persistent shopping cart operations, and user wishlist collections.
+- **Order Management:** Built end-to-end order placement workflows, automated unique order number generation, status lifecycle transitions (`pending` $\rightarrow$ `paid` $\rightarrow$ `shipped` $\rightarrow$ `delivered` $\rightarrow$ `cancelled`), and cancellation guards.
+- **Cashfree Payment Gateway Integration:** Implemented the secure 2-step payment lifecycle with Cashfree Payments API (v2025-01-01), client-side modal checkout rendering via `@cashfreepayments/cashfree-js`, backend status verification, and automated inventory deduction upon payment confirmation.
+- **Admin Dashboard and Inventory Management:** Developed an executive administration dashboard (`AdminDashboard.jsx`) featuring live business KPI cards, automated low-stock warnings ($\le 5$ units), inline inventory/stock editor, customer directory, and order fulfillment status updates.
+- **Testing, Debugging and Documentation:** Conducted end-to-end API verification, manual test cases across authentication, cart, order, and payment flows, and authored the comprehensive Elytespark-compliant project documentation.
 
 ---
 
@@ -215,5 +221,5 @@ This project adheres to professional version control practices using a structure
 - [x] Formal Project Documentation (`docs/PROJECT_DOCUMENTATION.md`).
 - [x] Technology Stack Justification Report (`docs/IMPLEMENTATION_AND_TECH_STACK.md`).
 - [x] Structured Screenshots Guide with 27 designated placeholders (`docs/SCREENSHOTS.md`).
-- [ ] Candidate screenshots captured and saved into `docs/screenshots/` (Drop images when ready).
-- [ ] Student details (Full Name, USN, College, Guide) filled into `README.md`.
+- [ ] Screenshots captured and saved into `docs/screenshots/` (Drop images when ready).
+- [ ] Personal information placeholders (Full Name, USN, College, Guide) confirmed in `README.md`.

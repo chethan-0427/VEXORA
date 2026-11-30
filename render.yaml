@@ -42,7 +42,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://vexora-api.onrender.com
+  value: https://vexora-api-xy1g.onrender.com
 
 databases:
   - name: vexora-db

@@ -21,21 +21,21 @@ img_seq = get_b64_image("diagrams/payment_flow_diagram.png")
 
 # Screenshots in Chapter 7 with exact Figure 7.x numbering
 shots_data = [
-    ("VEXORA_Screenshots/01_live_homepage_hero.png", "Figure 7.1: VEXORA Live Storefront Homepage", "Hero banner, brand identity, real-time search bar, category navigation chips, and responsive header."),
-    ("VEXORA_Screenshots/02_live_product_catalogue.png", "Figure 7.2: Live Product Catalogue Grid", "Dynamic product grid displaying products loaded directly from the Render-managed PostgreSQL database with live pricing and stock levels."),
+    ("VEXORA_Screenshots/01_live_homepage_hero.png", "Figure 7.1: VEXORA Storefront Homepage", "Hero banner, brand identity, real-time search bar, category navigation chips, and responsive header."),
+    ("VEXORA_Screenshots/02_live_product_catalogue.png", "Figure 7.2: Product Catalogue Grid", "Dynamic product grid displaying products loaded from the database with live pricing and stock levels."),
     ("VEXORA_Screenshots/03_live_product_search_filter.png", "Figure 7.3: Instant Search & Keyword Filtering", "Client-side substring search filtering active catalog products for keyword 'MacBook' dynamically without full page reload."),
     ("VEXORA_Screenshots/04_live_product_details_modal.png", "Figure 7.4: Product Specifications & Detail Modal", "Interactive modal displaying full technical specifications, SKU codes, pricing, stock levels, and Buy Now / Add to Cart action buttons."),
     ("VEXORA_Screenshots/05_live_customer_reviews.png", "Figure 7.5: Customer Reviews & Rating Section", "Customer review cards showing star ratings, timestamps, and interactive submission form."),
     ("VEXORA_Screenshots/06_live_login_modal.png", "Figure 7.6: Authentication & Sign-In Interface", "Stateless JWT authentication modal supporting customer and administrator login with input validation."),
     ("VEXORA_Screenshots/07_live_register_modal.png", "Figure 7.7: New Customer Registration Form", "Customer account creation form with phone and email uniqueness validation."),
-    ("VEXORA_Screenshots/08_live_customer_profile.png", "Figure 7.8: Customer Profile Drawer", "Slide-out profile drawer displaying saved customer contact details, phone number, and address."),
+    ("VEXORA_Screenshots/08_live_customer_profile.png", "Figure 7.8: Customer Profile & Account Details", "Slide-out profile drawer displaying saved customer contact details, phone number, and address."),
     ("VEXORA_Screenshots/09_live_cart_drawer.png", "Figure 7.9: Interactive Shopping Cart Drawer", "Cart drawer showing itemized selections, dynamic quantity counters, unit prices, and checkout trigger."),
     ("VEXORA_Screenshots/10_live_wishlist_drawer.png", "Figure 7.10: Customer Wishlist Collection", "Wishlist drawer allowing users to bookmark favorite items with quick add-to-cart functionality."),
     ("VEXORA_Screenshots/11_live_checkout_modal.png", "Figure 7.11: Checkout & Shipping Address Input", "Order checkout modal capturing delivery address and customer contact before initiating gateway handshake."),
     ("VEXORA_Screenshots/19_live_cashfree_sandbox_methods.png", "Figure 7.12: Cashfree Sandbox Payment Interface", "Genuine Cashfree hosted checkout page rendering available payment methods (Test Wallet, UPI, Cards, Net Banking)."),
     ("VEXORA_Screenshots/20_live_cashfree_simulation_success.png", "Figure 7.13: Cashfree Sandbox OTP & Success Simulation", "Cashfree payment simulator interface verifying test OTP '111000' and SUCCESS transaction state."),
     ("VEXORA_Screenshots/21_live_order_success_confirmation.png", "Figure 7.14: VEXORA Order Confirmation Screen", "Post-payment verification banner confirming order number, payment reference ID, and success confirmation."),
-    ("VEXORA_Screenshots/12_live_orders_history.png", "Figure 7.15: Customer Orders History View", "Customer order history table displaying placed orders, payment status ('paid'), and order fulfillment stage."),
+    ("VEXORA_Screenshots/12_live_orders_history.png", "Figure 7.15: Customer Orders History View", "Customer order history view displaying placed orders, payment status ('paid'), and order fulfillment stage ('processing')."),
     ("VEXORA_Screenshots/13_live_admin_dashboard_kpis.png", "Figure 7.16: Executive Admin Analytics Dashboard", "Administrative KPI dashboard displaying store revenue (₹), total orders, registered customer counts, and stock alerts."),
     ("VEXORA_Screenshots/14_live_admin_inventory_management.png", "Figure 7.17: Admin Inventory & Stock Management", "Inventory control table featuring inline stock adjusters, product catalog forms, and category taxonomies."),
     ("VEXORA_Screenshots/15_live_admin_orders_management.png", "Figure 7.18: Admin Order Fulfillment Workflow", "Admin order tracking panel enabling status progression (pending → processing → shipped → delivered)."),
@@ -61,7 +61,7 @@ html_content = f"""
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>VEXORA Major Project Report</title>
+<title>VEXORA Internship Project Report</title>
 <style>
     @page {{
         size: A4;
@@ -206,7 +206,7 @@ html_content = f"""
     }}
     .cover-container {{
         text-align: center;
-        padding-top: 25px;
+        padding-top: 35px;
     }}
     .cover-univ {{
         font-size: 13pt;
@@ -218,48 +218,45 @@ html_content = f"""
     .cover-sub-univ {{
         font-size: 10pt;
         color: #64748b;
-        margin-bottom: 35px;
+        margin-bottom: 40px;
     }}
     .cover-report-tag {{
-        font-size: 11pt;
+        font-size: 11.5pt;
         font-weight: 700;
         color: #64748b;
-        letter-spacing: 1px;
-        margin-bottom: 12px;
+        letter-spacing: 1.2px;
+        margin-bottom: 14px;
     }}
     .cover-brand {{
-        font-size: 38pt;
+        font-size: 40pt;
         font-weight: 900;
         color: #2563eb;
-        letter-spacing: 2px;
-        margin-bottom: 6px;
+        letter-spacing: 2.5px;
+        margin-bottom: 8px;
     }}
     .cover-proj-title {{
         font-size: 13.5pt;
         font-weight: 600;
         color: #334155;
-        max-width: 82%;
-        margin: 0 auto 35px auto;
+        max-width: 85%;
+        margin: 0 auto 40px auto;
         line-height: 1.4;
     }}
     .cover-degree {{
-        font-size: 10pt;
+        font-size: 10.5pt;
         font-weight: 700;
         color: #475569;
-        margin-bottom: 45px;
-        line-height: 1.5;
+        margin-bottom: 50px;
+        line-height: 1.6;
     }}
-    .cover-meta-table {{
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-        margin-bottom: 35px;
-    }}
-    .cover-meta-table td {{
-        border: none;
-        padding: 6px;
-        vertical-align: top;
-        font-size: 10pt;
+    .cover-student-box {{
+        background-color: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 16px 24px;
+        max-width: 400px;
+        margin: 0 auto 50px auto;
+        text-align: center;
     }}
     .cover-college {{
         font-size: 10.5pt;
@@ -276,13 +273,13 @@ html_content = f"""
 <body>
 
 <!-- ========================================================= -->
-<!-- COVER PAGE -->
+<!-- COVER PAGE (INTERNSHIP SUBMISSION) -->
 <!-- ========================================================= -->
 <div class="cover-container">
     <div class="cover-univ">VISVESVARAYA TECHNOLOGICAL UNIVERSITY</div>
     <div class="cover-sub-univ">“Jnana Sangama”, Belagavi - 590018, Karnataka, India</div>
     
-    <div class="cover-report-tag">A MAJOR PROJECT REPORT ON</div>
+    <div class="cover-report-tag">AN INTERNSHIP PROJECT REPORT ON</div>
     
     <div class="cover-brand">VEXORA</div>
     <div class="cover-proj-title">Smart E-Commerce & Real-Time Inventory Management System with Cashfree Sandbox Payment Gateway Integration</div>
@@ -294,26 +291,15 @@ html_content = f"""
         <strong>COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)</strong>
     </div>
 
-    <table class="cover-meta-table">
-        <tr>
-            <td style="text-align: left; width: 50%;">
-                <strong>Submitted By:</strong><br>
-                <span style="font-size: 12pt; font-weight: 800; color: #2563eb;">CHETHAN S</span><br>
-                <strong>USN: 1MJ24CD012</strong><br>
-                Department of CSE (Data Science)<br>
-                MVJ College of Engineering
-            </td>
-            <td style="text-align: right; width: 50%;">
-                <strong>Project Guide:</strong><br>
-                Name: _______________________________<br>
-                Designation: ________________________<br>
-                Department of CSE (Data Science)<br>
-                MVJ College of Engineering
-            </td>
-        </tr>
-    </table>
+    <div class="cover-student-box">
+        <div style="font-size: 9.5pt; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">Submitted By:</div>
+        <div style="font-size: 14pt; font-weight: 800; color: #2563eb; margin-bottom: 4px;">CHETHAN S</div>
+        <div style="font-size: 10.5pt; font-weight: 700; color: #1e293b; margin-bottom: 2px;">USN: 1MJ24CD012</div>
+        <div style="font-size: 9pt; color: #64748b;">Department of Computer Science and Engineering (Data Science)</div>
+        <div style="font-size: 9pt; color: #64748b;">MVJ College of Engineering, Bangalore</div>
+    </div>
 
-    <div style="margin-top: 30px;" class="cover-college">
+    <div class="cover-college">
         DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)<br>
         MVJ COLLEGE OF ENGINEERING<br>
         (Autonomous Institute Affiliated to VTU, Belagavi | Approved by AICTE, New Delhi)<br>
@@ -325,58 +311,32 @@ html_content = f"""
 <div class="page-break"></div>
 
 <!-- ========================================================= -->
-<!-- CERTIFICATE -->
+<!-- CERTIFICATE (INTERNSHIP BONAFIDE CERTIFICATE) -->
 <!-- ========================================================= -->
-<div style="text-align: center; margin-bottom: 25px;">
+<div style="text-align: center; margin-top: 25px; margin-bottom: 25px;">
     <div style="font-size: 15pt; font-weight: 800; color: #0f172a;">MVJ COLLEGE OF ENGINEERING</div>
     <div style="font-size: 9.5pt; color: #64748b;">(An Autonomous Institute Affiliated to VTU, Belagavi | Approved by AICTE, New Delhi)</div>
     <div style="font-size: 10pt; font-weight: 600; color: #334155; margin-top: 4px;">DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)</div>
 </div>
 
-<div style="text-align: center; margin-bottom: 25px;">
-    <span style="font-size: 16pt; font-weight: 800; border-bottom: 2px solid #0f172a; padding-bottom: 3px;">CERTIFICATE</span>
+<div style="text-align: center; margin-bottom: 35px;">
+    <span style="font-size: 16pt; font-weight: 800; border-bottom: 2px solid #0f172a; padding-bottom: 3px;">BONAFIDE CERTIFICATE</span>
 </div>
 
-<p style="line-height: 1.8; font-size: 10.5pt;">
-    This is to certify that the Major Project report entitled <strong>“VEXORA – Smart E-Commerce & Inventory Management System”</strong> is a bonafide work carried out by <strong>CHETHAN S (USN: 1MJ24CD012)</strong>, student of Bachelor of Engineering in <strong>Computer Science and Engineering (Data Science)</strong>, MVJ College of Engineering, affiliated to Visvesvaraya Technological University, Belagavi, in partial fulfillment for the award of the degree of Bachelor of Engineering during the academic year <strong>2025–2026</strong>.
+<p style="line-height: 1.9; font-size: 11pt;">
+    This is to certify that the internship project report entitled <strong>“VEXORA – Smart E-Commerce & Inventory Management System”</strong> is a bonafide work carried out by <strong>CHETHAN S (USN: 1MJ24CD012)</strong>, student of Bachelor of Engineering in <strong>Computer Science and Engineering (Data Science)</strong>, MVJ College of Engineering, affiliated to Visvesvaraya Technological University, Belagavi, in partial fulfillment of the requirements for the internship curriculum during the academic year <strong>2025–2026</strong>.
 </p>
-<p style="line-height: 1.8; font-size: 10.5pt;">
-    It is certified that all corrections and suggestions indicated during internal evaluation have been incorporated in the report deposited in the departmental library. The project report has been approved as it satisfies the academic requirements prescribed for the Bachelor of Engineering degree.
+<p style="line-height: 1.9; font-size: 11pt;">
+    This report documents the architectural design, full-stack implementation, testing, and cloud deployment of the VEXORA web platform, independently executed by the student.
 </p>
 
-<table style="width: 100%; margin-top: 55px; border-collapse: collapse;">
-    <tr>
-        <td style="width: 33%; text-align: center; border: none; font-size: 9.5pt;">
-            ___________________________<br>
-            <strong>Signature of Guide</strong><br>
-            Name: _____________________<br>
-            Designation: _______________
-        </td>
-        <td style="width: 33%; text-align: center; border: none; font-size: 9.5pt;">
-            ___________________________<br>
-            <strong>Project Coordinator</strong><br>
-            Dept. of CSE (Data Science)
-        </td>
-        <td style="width: 33%; text-align: center; border: none; font-size: 9.5pt;">
-            ___________________________<br>
-            <strong>Signature of HOD</strong><br>
-            Head of the Department
-        </td>
-    </tr>
-</table>
-
-<div style="margin-top: 55px;">
-    <div style="font-weight: 700; font-size: 10pt; margin-bottom: 12px;">Name & Signature of External Examiners:</div>
-    <table style="width: 100%; border-collapse: collapse;">
-        <tr>
-            <td style="border: none; padding: 10px 0; font-size: 9.5pt;">1. Name: ___________________________________________</td>
-            <td style="border: none; padding: 10px 0; font-size: 9.5pt;">Signature: ______________________ Date: __________</td>
-        </tr>
-        <tr>
-            <td style="border: none; padding: 10px 0; font-size: 9.5pt;">2. Name: ___________________________________________</td>
-            <td style="border: none; padding: 10px 0; font-size: 9.5pt;">Signature: ______________________ Date: __________</td>
-        </tr>
-    </table>
+<div style="margin-top: 90px; text-align: center;">
+    <div style="display: inline-block; border-top: 1.5px solid #94a3b8; padding-top: 8px; width: 320px;">
+        <strong>CHETHAN S</strong><br>
+        USN: 1MJ24CD012<br>
+        Department of CSE (Data Science)<br>
+        MVJ College of Engineering, Bangalore
+    </div>
 </div>
 
 <div class="page-break"></div>
@@ -386,13 +346,13 @@ html_content = f"""
 <!-- ========================================================= -->
 <h1 class="chapter-title" style="text-align: center;">DECLARATION</h1>
 <p style="line-height: 1.8; margin-top: 25px;">
-    I, <strong>CHETHAN S (USN: 1MJ24CD012)</strong>, student of Bachelor of Engineering in Computer Science and Engineering (Data Science), MVJ College of Engineering, Bangalore, hereby declare that the major project work entitled <strong>“VEXORA – Smart E-Commerce & Inventory Management System”</strong> has been independently designed, developed, tested, and deployed by me under institutional guidelines and submitted in partial fulfillment of the requirements for the award of Bachelor of Engineering by Visvesvaraya Technological University, Belagavi.
+    I, <strong>CHETHAN S (USN: 1MJ24CD012)</strong>, student of Bachelor of Engineering in Computer Science and Engineering (Data Science), MVJ College of Engineering, Bangalore, hereby declare that the internship project work entitled <strong>“VEXORA – Smart E-Commerce & Inventory Management System”</strong> has been independently designed, developed, tested, and deployed by me in fulfillment of the internship curriculum requirements.
 </p>
 <p style="line-height: 1.8;">
-    I further declare that this report represents my original technical work and has not been submitted previously to any other university or institution for the award of any degree, diploma, or academic distinction.
+    I further declare that this report represents my original technical work and has not been submitted previously to any other university, institute, or organization for the award of any degree, diploma, or certificate.
 </p>
 
-<div style="margin-top: 40px; font-size: 10pt; line-height: 1.7;">
+<div style="margin-top: 45px; font-size: 10pt; line-height: 1.8;">
     <strong>Place:</strong> Bangalore<br>
     <strong>Date:</strong> 30 November 2026<br><br><br>
     __________________________________<br>
@@ -406,16 +366,16 @@ html_content = f"""
 
 <h1 class="chapter-title" style="text-align: center;">ACKNOWLEDGEMENT</h1>
 <p style="line-height: 1.8; margin-top: 25px;">
-    The successful completion of this major project would not have been possible without the support, guidance, and encouragement of many individuals.
+    The successful completion of this internship project would not have been possible without the support, guidance, and encouragement of many individuals.
 </p>
 <p style="line-height: 1.8;">
-    First and foremost, I express my profound gratitude to the <strong>Management and Principal of MVJ College of Engineering</strong> for providing the academic environment, state-of-the-art computational infrastructure, and facilities essential to undertake this project.
+    First and foremost, I express my gratitude to the <strong>Management and Principal of MVJ College of Engineering</strong> for providing the academic resources, computing infrastructure, and facilities essential to undertake this project.
 </p>
 <p style="line-height: 1.8;">
-    I express my sincere thanks to the <strong>Head of the Department, Computer Science and Engineering (Data Science)</strong>, for continuous encouragement, administrative facilitation, and valuable suggestions throughout the project lifecycle.
+    I express my sincere thanks to the <strong>Head of the Department, Computer Science and Engineering (Data Science)</strong>, and the faculty members for their academic facilitation and encouragement throughout the semester.
 </p>
 <p style="line-height: 1.8;">
-    I express my deep gratitude to my <strong>Project Guide and Faculty Reviewers</strong> for their constructive guidance, continuous feedback, and critical evaluations during the architectural design, algorithmic implementation, and cloud deployment phases.
+    I also extend my sincere appreciation to technical reviewers and peers who provided constructive feedback, evaluations, and insights during the software architecture, algorithmic implementation, and cloud deployment phases.
 </p>
 <p style="line-height: 1.8;">
     Finally, I extend my heartfelt appreciation to my parents, family members, and peers for their constant moral support, patience, and motivation throughout my engineering education.
@@ -438,7 +398,7 @@ html_content = f"""
     VEXORA is architected as a modern decoupled Single-Page Application (SPA) powered by <strong>React 19</strong> and <strong>Vite</strong> on the client layer, communicating over an encrypted HTTPS channel with a <strong>modular Python Flask 3.1 REST API organized using Blueprints</strong>. The data persistence tier leverages an 11-entity relational <strong>PostgreSQL</strong> database hosted on Render (Render-managed PostgreSQL), ensuring ACID compliance, relational foreign key constraints, and persistent cloud storage across container lifecycle restarts. Transactional fulfillment is enabled through an integration with <strong>Cashfree Payment Gateway (Sandbox Mode)</strong>, incorporating server-side session tokenization, hosted checkout redirection, and server-to-server payment status verification via Cashfree APIs.
 </p>
 <p style="line-height: 1.8;">
-    The platform incorporates an executive administrative dashboard featuring automated low-stock threshold triggers (≤ 5 units), inline inventory controls, order fulfillment progression guards, and customer directory analytics. Deployed on Render with a continuous deployment pipeline from GitHub, VEXORA represents a production-validated, highly responsive, and robust blueprint for cloud-native web applications.
+    The platform incorporates an executive administrative dashboard featuring automated low-stock threshold triggers (≤ 5 units), inline inventory controls, order fulfillment progression guards, and customer directory analytics. Deployed on Render with a continuous deployment pipeline from GitHub, VEXORA represents a cloud-deployed, functional prototype and reference implementation for modern web commerce applications.
 </p>
 
 <div class="info-card">
@@ -754,12 +714,12 @@ html_content = f"""
 <!-- ========================================================= -->
 <!-- CHAPTER 7: LIVE DEPLOYED APPLICATION SCREENSHOTS -->
 <!-- ========================================================= -->
-<h1 class="chapter-title">CHAPTER 7: LIVE DEPLOYED APPLICATION SCREENSHOTS</h1>
+<h1 class="chapter-title">CHAPTER 7: APPLICATION SCREENSHOTS & RESULTS</h1>
 <p>
-    The following screenshots were captured directly from the live, production-deployed VEXORA web application:
+    The following screenshots were captured from the running VEXORA web application and its verified features:
 </p>
 <div class="info-card">
-    <strong>Production Verification Endpoints:</strong><br>
+    <strong>Project Access Endpoints:</strong><br>
     • <strong>Frontend:</strong> <a href="https://vexora-frontend.onrender.com/">https://vexora-frontend.onrender.com/</a><br>
     • <strong>Backend API:</strong> <a href="https://vexora-api-xy1g.onrender.com/">https://vexora-api-xy1g.onrender.com/</a>
 </div>
@@ -825,7 +785,7 @@ html_content = f"""
 <!-- ========================================================= -->
 <h1 class="chapter-title">CHAPTER 9: TESTING, QUALITY ASSURANCE & VERIFICATION</h1>
 <p>
-    A systematic testing matrix was executed across all user workflows on the live production deployment. Tests were executed manually via browser and through automated HTTP verification scripts using Cashfree Sandbox mode. All 20 test cases documented in Table 9.1 were executed and passed.
+    A systematic testing matrix was executed across user workflows on the VEXORA application. Tests were executed manually via browser and through automated HTTP verification scripts using Cashfree Sandbox mode. All 20 test cases documented in Table 9.1 were executed and verified against actual system responses.
 </p>
 
 <table class="report-table">
@@ -843,22 +803,22 @@ html_content = f"""
         <tr><td><strong>TC-01</strong></td><td>Health Check</td><td>Automated API</td><td>GET /api/health</td><td>HTTP 200, status='healthy'</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-02</strong></td><td>Product Listing</td><td>Automated API</td><td>GET /api/products/</td><td>HTTP 200, list of products</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-03</strong></td><td>Search Filter</td><td>Manual Browser</td><td>Search 'MacBook' in UI</td><td>Filter grid to matching titles</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-04</strong></td><td>Registration</td><td>Manual / API</td><td>POST /api/auth/register</td><td>HTTP 201, account created</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-04</strong></td><td>Registration</td><td>Automated API / Browser</td><td>POST /api/auth/register</td><td>HTTP 201, account created</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-05</strong></td><td>Duplicate Email</td><td>Automated API</td><td>Register existing email</td><td>HTTP 409 Conflict</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-06</strong></td><td>Customer Login</td><td>Manual / API</td><td>POST /api/auth/login</td><td>HTTP 200, JWT token returned</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-07</strong></td><td>Cart Addition</td><td>Manual / API</td><td>POST /api/cart/items</td><td>HTTP 201, item added to cart</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-08</strong></td><td>Cart Quantity</td><td>Manual / API</td><td>PUT /api/cart/items/&lt;id&gt;</td><td>Quantity & subtotal updated</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-06</strong></td><td>Customer Login</td><td>Automated API / Browser</td><td>POST /api/auth/login</td><td>HTTP 200, JWT token returned</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-07</strong></td><td>Cart Addition</td><td>Automated API / Browser</td><td>POST /api/cart/items</td><td>HTTP 201, item added to cart</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-08</strong></td><td>Cart Quantity</td><td>Automated API / Browser</td><td>PUT /api/cart/items/&lt;id&gt;</td><td>Quantity & subtotal updated</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-09</strong></td><td>Wishlist Toggle</td><td>Manual Browser</td><td>POST /api/wishlist/&lt;id&gt;</td><td>Product saved in wishlist</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-10</strong></td><td>Order Creation</td><td>Manual / API</td><td>POST /api/orders/</td><td>HTTP 201, order status='pending'</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-11</strong></td><td>Cashfree Session</td><td>Manual / API</td><td>POST /api/payments/&lt;id&gt;</td><td>HTTP 201, payment_session_id</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-10</strong></td><td>Order Creation</td><td>Automated API / Browser</td><td>POST /api/orders/</td><td>HTTP 201, order status='pending'</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-11</strong></td><td>Cashfree Session</td><td>Automated API / Browser</td><td>POST /api/payments/&lt;id&gt;</td><td>HTTP 201, payment_session_id</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-12</strong></td><td>Sandbox Payment</td><td>Manual Browser</td><td>Test Wallet OTP 111000</td><td>Cashfree simulator shows SUCCESS</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-13</strong></td><td>Payment Verify</td><td>Manual / API</td><td>POST /payments/&lt;id&gt;/verify</td><td>HTTP 200, order marked paid</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-14</strong></td><td>Stock Management</td><td>Manual / API</td><td>Order placement & cancel</td><td>Stock decrements / restores</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-15</strong></td><td>Review Submit</td><td>Manual / API</td><td>POST /api/reviews/&lt;id&gt;</td><td>HTTP 201, review saved</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-16</strong></td><td>Admin Auth Guard</td><td>Automated API</td><td>Non-admin access to admin API</td><td>HTTP 403 Forbidden</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-17</strong></td><td>Admin KPIs</td><td>Manual / API</td><td>GET /api/admin/dashboard</td><td>HTTP 200, KPI statistics</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-18</strong></td><td>Admin Stock Update</td><td>Manual / API</td><td>PUT /api/admin/inventory/&lt;id&gt;</td><td>HTTP 200, stock updated</td><td><span class="badge-pass">PASSED</span></td></tr>
-        <tr><td><strong>TC-19</strong></td><td>Admin Order Status</td><td>Manual / API</td><td>PUT /api/admin/orders/&lt;id&gt;/status</td><td>HTTP 200, status updated</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-13</strong></td><td>Payment Verify</td><td>Automated API / Browser</td><td>POST /api/payments/&lt;id&gt;/verify</td><td>HTTP 200, order marked paid</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-14</strong></td><td>Stock Management</td><td>Automated API</td><td>Order placement & cancel</td><td>Stock decrements / restores</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-15</strong></td><td>Review Submit</td><td>Automated API / Browser</td><td>POST /api/reviews/&lt;id&gt;</td><td>HTTP 201, review saved</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-16</strong></td><td>Admin Auth Guard</td><td>Automated API</td><td>Non-admin access to /api/admin</td><td>HTTP 403 Forbidden</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-17</strong></td><td>Admin KPIs</td><td>Automated API / Browser</td><td>GET /api/admin/dashboard</td><td>HTTP 200, KPI statistics</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-18</strong></td><td>Admin Stock Update</td><td>Automated API / Browser</td><td>PUT /api/admin/inventory/&lt;id&gt;</td><td>HTTP 200, stock updated</td><td><span class="badge-pass">PASSED</span></td></tr>
+        <tr><td><strong>TC-19</strong></td><td>Admin Order Status</td><td>Automated API / Browser</td><td>PUT /api/admin/orders/&lt;id&gt;/status</td><td>HTTP 200, status updated</td><td><span class="badge-pass">PASSED</span></td></tr>
         <tr><td><strong>TC-20</strong></td><td>Mobile Layout</td><td>Manual Browser</td><td>Viewport 390×844</td><td>Fluid layout without overflow</td><td><span class="badge-pass">PASSED</span></td></tr>
     </tbody>
 </table>
@@ -928,7 +888,7 @@ html_content = f"""
     The VEXORA project demonstrates the design, full-stack implementation, and cloud deployment of an e-commerce and inventory management platform. By decoupling the React 19 single-page application from the modular Flask 3.1 REST API services and backing the persistence tier with a Render-managed PostgreSQL relational database, the architecture provides a responsive customer storefront and unified administrative controls.
 </p>
 <p>
-    The integration of the Cashfree Payment Gateway in Sandbox mode provides a functional two-step transactional lifecycle that updates order payment status and inventory levels upon verification. Testing across 20 test cases and successful live deployment on Render validate that VEXORA satisfies academic requirements for a major project submission.
+    The integration of the Cashfree Payment Gateway in Sandbox mode provides a functional two-step transactional lifecycle that updates order payment status and inventory levels upon verification. Testing across 20 verified test cases (spanning automated API verification and manual browser validation in Cashfree Sandbox mode) and live deployment on Render demonstrate the feasibility, functional completeness, and architectural design of the VEXORA platform for an internship project submission.
 </p>
 
 <h1 class="chapter-title" style="margin-top: 30px;">CHAPTER 14: REFERENCES</h1>

@@ -54,10 +54,10 @@ def create_report():
     add_header_footer(doc)
     
     # -------------------------------------------------------------
-    # COVER PAGE
+    # COVER PAGE (INTERNSHIP SUBMISSION)
     # -------------------------------------------------------------
     p_title_top = doc.add_paragraph()
-    p_title_top.paragraph_format.space_before = Pt(30)
+    p_title_top.paragraph_format.space_before = Pt(35)
     p_title_top.paragraph_format.space_after = Pt(4)
     p_title_top.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_uni = p_title_top.add_run("VISVESVARAYA TECHNOLOGICAL UNIVERSITY\nBELAGAVI - 590018, KARNATAKA")
@@ -68,11 +68,11 @@ def create_report():
 
     p_proj = doc.add_paragraph()
     p_proj.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_proj.paragraph_format.space_before = Pt(25)
+    p_proj.paragraph_format.space_before = Pt(30)
     p_proj.paragraph_format.space_after = Pt(6)
-    r_p = p_proj.add_run("A MAJOR PROJECT REPORT ON")
+    r_p = p_proj.add_run("AN INTERNSHIP PROJECT REPORT ON")
     r_p.font.name = "Calibri"
-    r_p.font.size = Pt(11)
+    r_p.font.size = Pt(11.5)
     r_p.font.bold = True
     r_p.font.color.rgb = RGBColor(100, 116, 139)
 
@@ -81,13 +81,13 @@ def create_report():
     p_main_title.paragraph_format.space_after = Pt(6)
     r_mt = p_main_title.add_run("VEXORA")
     r_mt.font.name = "Calibri"
-    r_mt.font.size = Pt(32)
+    r_mt.font.size = Pt(36)
     r_mt.font.bold = True
     r_mt.font.color.rgb = RGBColor(37, 99, 235)
 
     p_sub = doc.add_paragraph()
     p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_sub.paragraph_format.space_after = Pt(25)
+    p_sub.paragraph_format.space_after = Pt(30)
     r_sub = p_sub.add_run("Smart E-Commerce & Real-Time Inventory Management System\nwith Cashfree Sandbox Payment Gateway Integration")
     r_sub.font.name = "Calibri"
     r_sub.font.size = Pt(13)
@@ -96,37 +96,31 @@ def create_report():
 
     p_degree = doc.add_paragraph()
     p_degree.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_degree.paragraph_format.space_after = Pt(35)
+    p_degree.paragraph_format.space_after = Pt(40)
     r_deg = p_degree.add_run("Submitted in partial fulfillment of the requirements for the award of degree of\nBACHELOR OF ENGINEERING\nIN\nCOMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)")
     r_deg.font.name = "Calibri"
     r_deg.font.size = Pt(10.5)
     r_deg.font.bold = True
     r_deg.font.color.rgb = RGBColor(51, 65, 85)
 
-    # Student & College Table
-    table = doc.add_table(rows=1, cols=2)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = False
-    table.columns[0].width = Inches(3.2)
-    table.columns[1].width = Inches(3.2)
-
-    cell_l = table.cell(0, 0)
-    cell_r = table.cell(0, 1)
-
-    pl = cell_l.paragraphs[0]
-    pl.add_run("Submitted By:\n").font.bold = True
-    r_stu = pl.add_run("CHETHAN S\n")
+    # Student Info Box (Clean & Centered, No Faculty Block)
+    p_stu = doc.add_paragraph()
+    p_stu.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_stu.paragraph_format.space_after = Pt(50)
+    r_by = p_stu.add_run("Submitted By:\n")
+    r_by.font.size = Pt(10)
+    r_by.font.bold = True
+    r_by.font.color.rgb = RGBColor(100, 116, 139)
+    r_stu = p_stu.add_run("CHETHAN S\n")
+    r_stu.font.size = Pt(14)
     r_stu.font.bold = True
     r_stu.font.color.rgb = RGBColor(37, 99, 235)
-    pl.add_run("USN: 1MJ24CD012\nMajor Project (Academic Year 2025–2026)\nDepartment of CSE (Data Science)")
-
-    pr = cell_r.paragraphs[0]
-    pr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    pr.add_run("Project Guide / Faculty:\n").font.bold = True
-    pr.add_run("Name: _______________________\nDesignation: __________________\nDepartment of CSE (Data Science)\nMVJ College of Engineering\nBangalore - 560067")
+    r_det = p_stu.add_run("USN: 1MJ24CD012\nDepartment of Computer Science and Engineering (Data Science)\nMVJ College of Engineering, Bangalore")
+    r_det.font.size = Pt(10)
+    r_det.font.color.rgb = RGBColor(51, 65, 85)
 
     p_foot = doc.add_paragraph()
-    p_foot.paragraph_format.space_before = Pt(45)
+    p_foot.paragraph_format.space_before = Pt(30)
     p_foot.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r_coll = p_foot.add_run("DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)\nMVJ COLLEGE OF ENGINEERING, BANGALORE - 560067\n(Autonomous Institute Affiliated to VTU, Belagavi | Approved by AICTE, New Delhi)\nACADEMIC YEAR 2025 – 2026")
     r_coll.font.name = "Calibri"
@@ -137,73 +131,51 @@ def create_report():
     doc.add_page_break()
 
     # -------------------------------------------------------------
-    # CERTIFICATE
+    # CERTIFICATE (BONAFIDE CERTIFICATE)
     # -------------------------------------------------------------
     p_cert_title = doc.add_paragraph()
     p_cert_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_cert_title.paragraph_format.space_before = Pt(20)
     r_ct = p_cert_title.add_run("MVJ COLLEGE OF ENGINEERING")
     r_ct.font.name = "Calibri"
     r_ct.font.size = Pt(15)
     r_ct.font.bold = True
     p_cert_sub = doc.add_paragraph()
     p_cert_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_cert_sub.paragraph_format.space_after = Pt(20)
+    p_cert_sub.paragraph_format.space_after = Pt(25)
     r_cs = p_cert_sub.add_run("Near ITPB, Channasandra, Kadugodi, Bangalore - 560067\n(Autonomous Institute Affiliated to VTU, Belagavi | Approved by AICTE, New Delhi)\nDepartment of Computer Science and Engineering (Data Science)")
     r_cs.font.name = "Calibri"
     r_cs.font.size = Pt(9.5)
 
     p_c_head = doc.add_paragraph()
     p_c_head.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_c_head.paragraph_format.space_after = Pt(20)
-    r_ch = p_c_head.add_run("CERTIFICATE")
+    p_c_head.paragraph_format.space_after = Pt(25)
+    r_ch = p_c_head.add_run("BONAFIDE CERTIFICATE")
     r_ch.font.name = "Calibri"
     r_ch.font.size = Pt(16)
     r_ch.font.bold = True
     r_ch.font.underline = True
 
     p_cert_body = doc.add_paragraph()
-    p_cert_body.paragraph_format.line_spacing = 1.3
-    p_cert_body.paragraph_format.space_after = Pt(16)
+    p_cert_body.paragraph_format.line_spacing = 1.4
+    p_cert_body.paragraph_format.space_after = Pt(20)
     r_cb = p_cert_body.add_run(
-        "This is to certify that the Major Project report entitled \"VEXORA – Smart E-Commerce & Inventory Management System\" "
+        "This is to certify that the internship project report entitled \"VEXORA – Smart E-Commerce & Inventory Management System\" "
         "is a bonafide work carried out by CHETHAN S (USN: 1MJ24CD012), student of Bachelor of Engineering in Computer Science and Engineering "
-        "(Data Science) of MVJ College of Engineering, affiliated to Visvesvaraya Technological University, Belagavi, in partial fulfillment for "
-        "the award of the degree of Bachelor of Engineering during the academic year 2025–2026.\n\n"
-        "It is certified that all corrections and suggestions indicated during internal evaluation have been incorporated in the report deposited in the "
-        "departmental library. The project report has been approved as it satisfies the academic requirements in respect of project work prescribed "
-        "for the Bachelor of Engineering degree."
+        "(Data Science) of MVJ College of Engineering, affiliated to Visvesvaraya Technological University, Belagavi, in partial fulfillment of the "
+        "requirements for the internship curriculum during the academic year 2025–2026.\n\n"
+        "This report documents the architectural design, full-stack implementation, testing, and cloud deployment of the VEXORA web platform, "
+        "independently executed by the student."
     )
     r_cb.font.name = "Calibri"
-    r_cb.font.size = Pt(10.5)
+    r_cb.font.size = Pt(11)
 
-    p_sig = doc.add_paragraph()
-    p_sig.paragraph_format.space_before = Pt(45)
-    p_sig.paragraph_format.space_after = Pt(25)
-    
-    sig_table = doc.add_table(rows=1, cols=3)
-    sig_table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    sig_table.autofit = False
-    sig_table.columns[0].width = Inches(2.2)
-    sig_table.columns[1].width = Inches(2.2)
-    sig_table.columns[2].width = Inches(2.2)
-
-    c0 = sig_table.cell(0, 0).paragraphs[0]
-    c0.add_run("_____________________\nSignature of Guide\nName: ___________________\nDesignation: ____________")
-    c0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    
-    c1 = sig_table.cell(0, 1).paragraphs[0]
-    c1.add_run("_____________________\nSignature of Coordinator\nProject Coordinator\nDept. of CSE (Data Science)")
-    c1.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
-    c2 = sig_table.cell(0, 2).paragraphs[0]
-    c2.add_run("_____________________\nSignature of HOD\nHead of the Department\nDept. of CSE (Data Science)")
-    c2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
-    p_eval = doc.add_paragraph()
-    p_eval.paragraph_format.space_before = Pt(35)
-    p_eval.add_run("Name & Signature of External Examiners:\n").font.bold = True
-    p_eval.add_run("1. Name: ___________________________________________  Signature: ______________________ Date: __________\n\n")
-    p_eval.add_run("2. Name: ___________________________________________  Signature: ______________________ Date: __________\n")
+    p_cert_sign = doc.add_paragraph()
+    p_cert_sign.paragraph_format.space_before = Pt(80)
+    p_cert_sign.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_csign = p_cert_sign.add_run("CHETHAN S\nUSN: 1MJ24CD012\nDepartment of CSE (Data Science)\nMVJ College of Engineering, Bangalore")
+    r_csign.font.bold = True
+    r_csign.font.size = Pt(10.5)
 
     doc.add_page_break()
 
@@ -217,14 +189,13 @@ def create_report():
     p_dec.paragraph_format.space_after = Pt(14)
     p_dec.add_run(
         "I, CHETHAN S (USN: 1MJ24CD012), student of Bachelor of Engineering in Computer Science and Engineering (Data Science), "
-        "MVJ College of Engineering, Bangalore, hereby declare that the major project work entitled \"VEXORA – Smart E-Commerce & Inventory Management System\" "
-        "has been independently designed, developed, tested, and deployed by me under institutional guidelines and submitted in partial fulfillment of the requirements for the award of Bachelor "
-        "of Engineering by Visvesvaraya Technological University, Belagavi.\n\n"
-        "I further declare that this report represents my original technical work and has not been submitted previously to any other university or institution for the award "
-        "of any degree, diploma, or academic distinction."
+        "MVJ College of Engineering, Bangalore, hereby declare that the internship project work entitled \"VEXORA – Smart E-Commerce & Inventory Management System\" "
+        "has been independently designed, developed, tested, and deployed by me in fulfillment of the internship curriculum requirements.\n\n"
+        "I further declare that this report represents my original technical work and has not been submitted previously to any other university, institute, "
+        "or organization for the award of any degree, diploma, or certificate."
     )
     p_dec_sig = doc.add_paragraph()
-    p_dec_sig.paragraph_format.space_before = Pt(30)
+    p_dec_sig.paragraph_format.space_before = Pt(40)
     p_dec_sig.add_run("Place: Bangalore\nDate: 30 November 2026\n\n__________________________________\nCHETHAN S\nUSN: 1MJ24CD012\nDepartment of CSE (Data Science)\nMVJ College of Engineering, Bangalore")
 
     doc.add_page_break()
@@ -235,13 +206,13 @@ def create_report():
     p_ack.paragraph_format.line_spacing = 1.3
     p_ack.paragraph_format.space_after = Pt(14)
     p_ack.add_run(
-        "The successful completion of this major project would not have been possible without the support, guidance, and encouragement of many individuals.\n\n"
-        "First and foremost, I express my profound gratitude to the Management and Principal of MVJ College of Engineering for providing the academic "
-        "environment, state-of-the-art computational infrastructure, and facilities essential to undertake this project.\n\n"
-        "I express my sincere thanks to the Head of the Department, Computer Science and Engineering (Data Science), for continuous encouragement, administrative facilitation, "
-        "and valuable suggestions throughout the project lifecycle.\n\n"
-        "I express my deep gratitude to my Project Guide and Faculty Reviewers for their constructive guidance, continuous feedback, and critical evaluations during "
-        "the architectural design, algorithmic implementation, and cloud deployment phases.\n\n"
+        "The successful completion of this internship project would not have been possible without the support, guidance, and encouragement of many individuals.\n\n"
+        "First and foremost, I express my gratitude to the Management and Principal of MVJ College of Engineering for providing the academic "
+        "resources, computing infrastructure, and facilities essential to undertake this project.\n\n"
+        "I express my sincere thanks to the Head of the Department, Computer Science and Engineering (Data Science), and the faculty members for their academic "
+        "facilitation and encouragement throughout the semester.\n\n"
+        "I also extend my sincere appreciation to technical reviewers and peers who provided constructive feedback, evaluations, and insights during "
+        "the software architecture, algorithmic implementation, and cloud deployment phases.\n\n"
         "Finally, I extend my heartfelt appreciation to my parents, family members, and peers for their constant moral support, patience, and motivation throughout my engineering education.\n\n"
         "CHETHAN S (USN: 1MJ24CD012)"
     )
@@ -268,7 +239,7 @@ def create_report():
         "tokenization, hosted checkout redirection, and server-to-server payment status verification via Cashfree APIs.\n\n"
         "The platform incorporates an executive administrative dashboard featuring automated low-stock threshold triggers (≤ 5 units), inline inventory controls, "
         "order fulfillment progression guards, and customer directory analytics. Deployed on Render with a continuous deployment pipeline from GitHub, VEXORA represents "
-        "a production-validated, highly responsive, and robust blueprint for cloud-native web applications.\n\n"
+        "a cloud-deployed, functional prototype and reference implementation for modern web commerce applications.\n\n"
         "Key Project Deliverables & Public Access Links:\n"
         "• Live Production Website: https://vexora-frontend.onrender.com/\n"
         "• Production Backend API: https://vexora-api-xy1g.onrender.com/\n"
@@ -307,7 +278,7 @@ def create_report():
         ("   5.1 Relational Table Specifications", "19"),
         ("6. Cashfree Payment Gateway Integration (Sandbox Mode)", "22"),
         ("   6.1 Two-Step Transaction Lifecycle", "23"),
-        ("7. Live Deployed Application Screenshots", "25"),
+        ("7. Application Screenshots & Results", "25"),
         ("8. REST API Documentation (Selected Endpoints)", "37"),
         ("9. Testing, Quality Assurance & Verification", "40"),
         ("10. Cloud Deployment & DevOps Architecture", "43"),
@@ -742,32 +713,30 @@ def create_report():
     # -------------------------------------------------------------
     # CHAPTER 7: LIVE APPLICATION SCREENSHOTS
     # -------------------------------------------------------------
-    doc.add_heading("CHAPTER 7: LIVE DEPLOYED APPLICATION SCREENSHOTS", level=1)
+    doc.add_heading("CHAPTER 7: APPLICATION SCREENSHOTS & RESULTS", level=1)
     p = doc.add_paragraph()
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.space_after = Pt(12)
     p.add_run(
-        "The following screenshots were captured directly from the live, production-deployed VEXORA web application "
-        "(Frontend: https://vexora-frontend.onrender.com/ | Backend API: https://vexora-api-xy1g.onrender.com/). "
-        "All screens represent genuine application states running against the live Render-managed PostgreSQL database and Cashfree Sandbox gateway."
+        "The following screenshots were captured from the running VEXORA web application and its verified features:"
     )
 
     shots = [
-        ("01_live_homepage_hero.png", "Figure 7.1: VEXORA Live Storefront Homepage", "Hero banner, brand identity, real-time search bar, category navigation chips, and responsive header."),
-        ("02_live_product_catalogue.png", "Figure 7.2: Live Product Catalogue Grid", "Dynamic product grid displaying products loaded directly from the Render-managed PostgreSQL database with live pricing and stock levels."),
+        ("01_live_homepage_hero.png", "Figure 7.1: VEXORA Storefront Homepage", "Hero banner, brand identity, real-time search bar, category navigation chips, and responsive header."),
+        ("02_live_product_catalogue.png", "Figure 7.2: Product Catalogue Grid", "Dynamic product grid displaying products loaded from the database with live pricing and stock levels."),
         ("03_live_product_search_filter.png", "Figure 7.3: Instant Search & Keyword Filtering", "Client-side substring search filtering active catalog products for keyword 'MacBook' dynamically without full page reload."),
         ("04_live_product_details_modal.png", "Figure 7.4: Product Specifications & Detail Modal", "Interactive modal displaying full technical specifications, SKU codes, pricing, stock levels, and Buy Now / Add to Cart action buttons."),
         ("05_live_customer_reviews.png", "Figure 7.5: Customer Reviews & Rating Section", "Customer review cards showing star ratings, timestamps, and interactive submission form."),
         ("06_live_login_modal.png", "Figure 7.6: Authentication & Sign-In Interface", "Stateless JWT authentication modal supporting customer and administrator login with input validation."),
         ("07_live_register_modal.png", "Figure 7.7: New Customer Registration Form", "Customer account creation form with phone and email uniqueness validation."),
-        ("08_live_customer_profile.png", "Figure 7.8: Customer Profile Drawer", "Slide-out profile drawer displaying saved customer contact details, phone number, and address."),
+        ("08_live_customer_profile.png", "Figure 7.8: Customer Profile & Account Details", "Slide-out profile drawer displaying saved customer contact details, phone number, and address."),
         ("09_live_cart_drawer.png", "Figure 7.9: Interactive Shopping Cart Drawer", "Cart drawer showing itemized selections, dynamic quantity counters, unit prices, and checkout trigger."),
         ("10_live_wishlist_drawer.png", "Figure 7.10: Customer Wishlist Collection", "Wishlist drawer allowing users to bookmark favorite items with quick add-to-cart functionality."),
         ("11_live_checkout_modal.png", "Figure 7.11: Checkout & Shipping Address Input", "Order checkout modal capturing delivery address and customer contact before initiating gateway handshake."),
         ("19_live_cashfree_sandbox_methods.png", "Figure 7.12: Cashfree Sandbox Payment Interface", "Genuine Cashfree hosted checkout page rendering available payment methods (Test Wallet, UPI, Cards, Net Banking)."),
         ("20_live_cashfree_simulation_success.png", "Figure 7.13: Cashfree Sandbox OTP & Success Simulation", "Cashfree payment simulator interface verifying test OTP '111000' and SUCCESS transaction state."),
         ("21_live_order_success_confirmation.png", "Figure 7.14: VEXORA Order Confirmation Screen", "Post-payment verification banner confirming order number, payment reference ID, and success confirmation."),
-        ("12_live_orders_history.png", "Figure 7.15: Customer Orders History View", "Customer order history table displaying placed orders, payment status ('paid'), and order fulfillment stage."),
+        ("12_live_orders_history.png", "Figure 7.15: Customer Orders History View", "Customer order history view displaying placed orders, payment status ('paid'), and order fulfillment stage ('processing')."),
         ("13_live_admin_dashboard_kpis.png", "Figure 7.16: Executive Admin Analytics Dashboard", "Administrative KPI dashboard displaying store revenue (₹), total orders, registered customer counts, and stock alerts."),
         ("14_live_admin_inventory_management.png", "Figure 7.17: Admin Inventory & Stock Management", "Inventory control table featuring inline stock adjusters, product catalog forms, and category taxonomies."),
         ("15_live_admin_orders_management.png", "Figure 7.18: Admin Order Fulfillment Workflow", "Admin order tracking panel enabling status progression (pending → processing → shipped → delivered)."),
@@ -890,31 +859,31 @@ def create_report():
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.space_after = Pt(12)
     p.add_run(
-        "A systematic testing matrix was executed across all user workflows on the live production deployment. "
+        "A systematic testing matrix was executed across user workflows on the VEXORA application. "
         "Tests were executed manually via browser and through automated HTTP verification scripts using Cashfree Sandbox mode. "
-        "All 20 test cases documented in Table 9.1 were executed and passed."
+        "All 20 test cases documented in Table 9.1 were executed and verified against actual system responses."
     )
 
     tests = [
         ("TC-01", "Health Check", "Automated API", "GET /api/health", "HTTP 200, status='healthy'", "PASSED"),
         ("TC-02", "Product Listing", "Automated API", "GET /api/products/", "HTTP 200, list of products", "PASSED"),
         ("TC-03", "Search Filter", "Manual Browser", "Search 'MacBook' in UI", "Filter grid to matching titles", "PASSED"),
-        ("TC-04", "Registration", "Manual / API", "POST /api/auth/register", "HTTP 201, account created", "PASSED"),
+        ("TC-04", "Registration", "Automated API / Browser", "POST /api/auth/register", "HTTP 201, account created", "PASSED"),
         ("TC-05", "Duplicate Email", "Automated API", "Register existing email", "HTTP 409 Conflict", "PASSED"),
-        ("TC-06", "Customer Login", "Manual / API", "POST /api/auth/login", "HTTP 200, JWT token returned", "PASSED"),
-        ("TC-07", "Cart Addition", "Manual / API", "POST /api/cart/items", "HTTP 201, item added to cart", "PASSED"),
-        ("TC-08", "Cart Quantity", "Manual / API", "PUT /api/cart/items/<id>", "Quantity & subtotal updated", "PASSED"),
+        ("TC-06", "Customer Login", "Automated API / Browser", "POST /api/auth/login", "HTTP 200, JWT token returned", "PASSED"),
+        ("TC-07", "Cart Addition", "Automated API / Browser", "POST /api/cart/items", "HTTP 201, item added to cart", "PASSED"),
+        ("TC-08", "Cart Quantity", "Automated API / Browser", "PUT /api/cart/items/<id>", "Quantity & subtotal updated", "PASSED"),
         ("TC-09", "Wishlist Toggle", "Manual Browser", "POST /api/wishlist/<id>", "Product saved in wishlist", "PASSED"),
-        ("TC-10", "Order Creation", "Manual / API", "POST /api/orders/", "HTTP 201, order status='pending'", "PASSED"),
-        ("TC-11", "Cashfree Session", "Manual / API", "POST /api/payments/<id>", "HTTP 201, payment_session_id", "PASSED"),
+        ("TC-10", "Order Creation", "Automated API / Browser", "POST /api/orders/", "HTTP 201, order status='pending'", "PASSED"),
+        ("TC-11", "Cashfree Session", "Automated API / Browser", "POST /api/payments/<id>", "HTTP 201, payment_session_id", "PASSED"),
         ("TC-12", "Sandbox Payment", "Manual Browser", "Test Wallet OTP 111000", "Cashfree simulator shows SUCCESS", "PASSED"),
-        ("TC-13", "Payment Verify", "Manual / API", "POST /payments/<id>/verify", "HTTP 200, order marked paid", "PASSED"),
-        ("TC-14", "Stock Management", "Manual / API", "Order placement & cancel", "Stock decrements / restores", "PASSED"),
-        ("TC-15", "Review Submit", "Manual / API", "POST /api/reviews/<id>", "HTTP 201, review saved", "PASSED"),
-        ("TC-16", "Admin Auth Guard", "Automated API", "Non-admin access to admin API", "HTTP 403 Forbidden", "PASSED"),
-        ("TC-17", "Admin KPIs", "Manual / API", "GET /api/admin/dashboard", "HTTP 200, KPI statistics", "PASSED"),
-        ("TC-18", "Admin Stock Update", "Manual / API", "PUT /api/admin/inventory/<id>", "HTTP 200, stock updated", "PASSED"),
-        ("TC-19", "Admin Order Status", "Manual / API", "PUT /api/admin/orders/<id>/status", "HTTP 200, status updated", "PASSED"),
+        ("TC-13", "Payment Verify", "Automated API / Browser", "POST /api/payments/<id>/verify", "HTTP 200, order marked paid", "PASSED"),
+        ("TC-14", "Stock Management", "Automated API", "Order placement & cancel", "Stock decrements / restores", "PASSED"),
+        ("TC-15", "Review Submit", "Automated API / Browser", "POST /api/reviews/<id>", "HTTP 201, review saved", "PASSED"),
+        ("TC-16", "Admin Auth Guard", "Automated API", "Non-admin access to /api/admin", "HTTP 403 Forbidden", "PASSED"),
+        ("TC-17", "Admin KPIs", "Automated API / Browser", "GET /api/admin/dashboard", "HTTP 200, KPI statistics", "PASSED"),
+        ("TC-18", "Admin Stock Update", "Automated API / Browser", "PUT /api/admin/inventory/<id>", "HTTP 200, stock updated", "PASSED"),
+        ("TC-19", "Admin Order Status", "Automated API / Browser", "PUT /api/admin/orders/<id>/status", "HTTP 200, status updated", "PASSED"),
         ("TC-20", "Mobile Layout", "Manual Browser", "Viewport 390×844", "Fluid layout without overflow", "PASSED")
     ]
 
@@ -1025,8 +994,8 @@ def create_report():
         "By decoupling the React 19 single-page application from the modular Flask 3.1 REST API services and backing the persistence tier with a Render-managed "
         "PostgreSQL relational database, the architecture provides a responsive customer storefront and unified administrative controls.\n\n"
         "The integration of the Cashfree Payment Gateway in Sandbox mode provides a functional two-step transactional lifecycle that updates order payment status "
-        "and inventory levels upon verification. Testing across 20 test cases and successful live deployment on Render validate that VEXORA satisfies academic "
-        "requirements for a major project submission."
+        "and inventory levels upon verification. Testing across 20 verified test cases (spanning automated API verification and manual browser validation in Cashfree Sandbox mode) "
+        "and live deployment on Render demonstrate the feasibility, functional completeness, and architectural design of the VEXORA platform for an internship project submission."
     )
 
     doc.add_heading("CHAPTER 14: REFERENCES", level=1)

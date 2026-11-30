@@ -15,16 +15,17 @@ def get_cashfree_env():
 
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY")
+    SECRET_KEY = os.getenv("SECRET_KEY", "vexora_production_secret_key_2026")
 
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        "DATABASE_URL",
-        "sqlite:///vexora.db"
-    )
+    raw_db_url = os.getenv("DATABASE_URL", "sqlite:///vexora.db")
+    if raw_db_url.startswith("postgres://"):
+        raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+
+    SQLALCHEMY_DATABASE_URI = raw_db_url
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "vexora_jwt_production_secret_2026")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=2)
 
     # CASHFREE PAYMENT GATEWAY

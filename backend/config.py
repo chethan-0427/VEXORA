@@ -1,0 +1,46 @@
+import os
+from dotenv import load_dotenv
+from datetime import timedelta
+
+load_dotenv()
+
+
+def get_cashfree_env():
+    environment = os.getenv("CASHFREE_ENV", "sandbox").lower()
+
+    if environment not in ("sandbox", "production"):
+        raise ValueError("CASHFREE_ENV must be sandbox or production.")
+
+    return environment
+
+
+class Config:
+    SECRET_KEY = os.getenv("SECRET_KEY")
+
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        "DATABASE_URL",
+        "sqlite:///vexora.db"
+    )
+
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=2)
+
+    # CASHFREE PAYMENT GATEWAY
+    CASHFREE_CLIENT_ID = os.getenv("CASHFREE_CLIENT_ID")
+    CASHFREE_CLIENT_SECRET = os.getenv("CASHFREE_CLIENT_SECRET")
+    CASHFREE_ENV = get_cashfree_env()
+
+    CASHFREE_API_VERSION = "2025-01-01"
+
+    CASHFREE_BASE_URL = (
+        "https://sandbox.cashfree.com/pg"
+        if CASHFREE_ENV == "sandbox"
+        else "https://api.cashfree.com/pg"
+    )
+
+    if not SECRET_KEY or not JWT_SECRET_KEY:
+        raise ValueError(
+            "SECRET_KEY and JWT_SECRET_KEY must be configured in the .env file."
+        )
